@@ -528,7 +528,7 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
         <form id="form" class="tm-card">
           <div class="row">
             <label class="f fpair">Data<input type="date" id="fDate" required><span class="hint">Dia em que entra no ar</span></label>
-            <label class="f fpair">Horário da grade<select id="fSlot"></select><input type="time" id="fSlotX" class="hidden ox" title="Digite o horário"><span class="hint">Obrigatório no Instagram</span></label>
+            <label class="f fpair">Horário da grade<select id="fSlot"></select><input type="time" id="fSlotX" class="hidden ox" title="Digite o horário"><span class="hint" id="fSlotHint" data-def="Obrigatório no Instagram">Obrigatório no Instagram</span></label>
           </div>
           <div class="f" role="group" aria-label="Atividade">Atividade
             <div class="chips" id="fAtiv"></div>
@@ -955,7 +955,7 @@ function buildChips(el,items,sel,multi,onch){
   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>onch(b.dataset.i));
 }
 function renderFormChips(){
-  buildChips($('#fAtiv'),ATIVS,fAtiv,false,v=>{fAtiv=v;renderFormChips();fillSlots()});
+  buildChips($('#fAtiv'),ATIVS,fAtiv,false,v=>{fAtiv=v;renderFormChips();const k=$('#fSlot').value;fillSlots(k===OUTRO?($('#fSlotX').value||null):(k||null))});
   buildChips($('#fPlat'),PLATS,fPlats,true,v=>{fPlats=fPlats.includes(v)?fPlats.filter(x=>x!==v):[...fPlats,v];renderFormChips();if($('#fPauta').value.trim())checkDup()});
 }
 /* ---- opção "Outro" com preenchimento manual ---- */
@@ -968,7 +968,17 @@ function setWithOther(sel,inp,val){
   if(val&&![...sel.options].some(o=>o.value===val)){sel.value=OUTRO;inp.value=val;inp.classList.remove('hidden')}
   else{sel.value=val;inp.value='';inp.classList.toggle('hidden',sel.value!==OUTRO)}
 }
-function readOther(sel,inp){return sel.value===OUTRO?inp.value.trim():sel.value}
+const AGORA='__agora__';
+function nowHM(){const n=nowParts();return String(n.h).padStart(2,'0')+':'+String(n.m).padStart(2,'0')}
+function readOther(sel,inp){return sel.value===AGORA?nowHM():sel.value===OUTRO?inp.value.trim():sel.value}
+/* opção "Agora": mostra a hora atual no rótulo e, ao escolher, usa a data de hoje */
+function wireAgora(sel,dateEl,hintEl,refill){
+  const upd=()=>{const o=sel.querySelector('option[value="'+AGORA+'"]');if(o)o.textContent='⏱ Agora · '+nowHM();
+    if(hintEl){hintEl.textContent=sel.value===AGORA?'Será salvo com a hora exata do lançamento ('+nowHM()+')':(hintEl.dataset.def||'')}};
+  sel.addEventListener('focus',upd); sel.addEventListener('mousedown',upd); sel.addEventListener('touchstart',upd,{passive:true});
+  sel.addEventListener('change',()=>{ if(sel.value===AGORA&&dateEl&&dateEl.value!==today()){dateEl.value=today();if(refill)refill();sel.value=AGORA;toast('Data ajustada para hoje')} upd(); });
+  setInterval(()=>{if(document.activeElement!==sel)upd()},30000); upd();
+}
 function tipoOptions(){return TIPOS.filter(t=>t!=='Outro').map(t=>`<option>${t}</option>`).join('')+optOutro('Outro (digitar)')}
 function quadroOptions(){return `<option value="">Escolha o quadro…</option>`+QUADROS.map(q=>`<option>${esc(q)}</option>`).join('')}
 function wireTipo(sel,inp,qs){qs.innerHTML=quadroOptions();sel.addEventListener('change',()=>{qs.classList.toggle('hidden',sel.value!==QF);if(sel.value===QF)qs.focus()})}
@@ -981,7 +991,7 @@ function statusCls(st){return st==='Agendado'?'info':st==='Publicado'||!st?'ok':
 /* horários da madrugada (fora da grade, não contam atraso) */
 function offSlots(d){const g=slotsFor(d);return [...Array(24)].map((_,i)=>hh(i)).filter(x=>!g.includes(x))}
 function slotSelectHtml(d,emptyLabel){
-  return `<option value="">${emptyLabel}</option><optgroup label="Grade do dia">${slotsFor(d).map(x=>`<option value="${x}">${x}</option>`).join('')}</optgroup>`+
+  return `<option value="${AGORA}">⏱ Agora · ${nowHM()}</option><option value="">${emptyLabel}</option><optgroup label="Grade do dia">${slotsFor(d).map(x=>`<option value="${x}">${x}</option>`).join('')}</optgroup>`+
     (offSlots(d).length?`<optgroup label="Fora da grade">${offSlots(d).map(x=>`<option value="${x}">${x}</option>`).join('')}</optgroup>`:'')+optOutro('Outro horário (digitar)');
 }
 function fillSlots(keep){
@@ -990,7 +1000,7 @@ function fillSlots(keep){
   $('#fSlot').innerHTML = slotSelectHtml(d,'Sem horário (meta do dia / produção)');
   setWithOther($('#fSlot'),$('#fSlotX'),cur);
 }
-wireOther($('#fSlot'),$('#fSlotX')); wireOther($('#fTipo'),$('#fTipoX')); wireTipo($('#fTipo'),$('#fTipoX'),$('#fQuadro')); wireOther($('#fStatus'),$('#fStatusX'));
+wireOther($('#fSlot'),$('#fSlotX')); wireAgora($('#fSlot'),$('#fDate'),$('#fSlotHint'),()=>fillSlots(AGORA)); wireOther($('#fTipo'),$('#fTipoX')); wireTipo($('#fTipo'),$('#fTipoX'),$('#fQuadro')); wireOther($('#fStatus'),$('#fStatusX'));
 function resetForm(){
   editingId=null;
   $('#formTitle').textContent='Registrar o que foi feito';
@@ -1709,7 +1719,7 @@ function editModal(e){
     <div class="row" style="margin-top:12px">${can?'<button class="btn ghost" id="eDel">Excluir</button>':''}<span class="sp"></span><button class="btn ghost" id="eNo">Fechar</button>${can?'<button class="btn red" id="eOk">Salvar</button>':''}</div>`);
   const drawP=()=>{buildChips($('#eP'),PLATS,ep,true,v=>{if(!can)return;ep=ep.includes(v)?ep.filter(x=>x!==v):[...ep,v];drawP()})}; drawP();
   setWithOther($('#eS'),$('#eSX'),e.slot||''); wireTipo($('#eT'),$('#eTX'),$('#eQ')); setTipo($('#eT'),$('#eTX'),$('#eQ'),e.tipo||'Notícia Geral'); setWithOther($('#eSt'),$('#eStX'),e.status||'Publicado');
-  wireOther($('#eS'),$('#eSX')); wireOther($('#eT'),$('#eTX')); wireOther($('#eSt'),$('#eStX'));
+  wireOther($('#eS'),$('#eSX')); wireAgora($('#eS'),$('#eD'),null,()=>{$('#eS').innerHTML=slotOpts($('#eD').value)}); wireOther($('#eT'),$('#eTX')); wireOther($('#eSt'),$('#eStX'));
   $('#eD').onchange=()=>{const v=readOther($('#eS'),$('#eSX'));$('#eS').innerHTML=slotOpts($('#eD').value);setWithOther($('#eS'),$('#eSX'),v)};
   $('#eNo').onclick=closeModal;
   if(!can) return;
@@ -2220,7 +2230,7 @@ async function renderAutoStatus(){ const el=$('#aStatus'); if(!el) return;
   }catch(e){const m=errMsg(e);el.innerHTML=/inválida|not a function|automationStatus/i.test(m)?'⚠️ Para usar alertas, relatório e métricas, cole o <b>Code.gs v5</b> no Apps Script, rode <b>instalarAutomacoes</b> e publique uma Nova versão.':'Erro: '+esc(m)}
 }
 
-const APP_VERSION='v2026.11.28-automacoes';
+const APP_VERSION='v2026.12.01-agora';
 try{$('#appVer').textContent=APP_VERSION;document.querySelector('.logo').title='Versão '+APP_VERSION}catch(e){}
 /* ======================= boot ======================= */
 gDate=today(); eDate=today();
