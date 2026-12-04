@@ -414,12 +414,55 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
 .sw{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px;cursor:pointer} .sw input{margin-top:3px;width:18px;height:18px;accent-color:#6b8f00} .sw small{color:var(--mute)}
 
 /* ---- Redes & virais ---- */
-.vf-bar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.vf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fpills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.vf-upd{white-space:nowrap}
+.ibtn{width:32px;height:32px;border-radius:10px;border:1px solid var(--line,#e6e7e2);background:#fff;cursor:pointer;font-size:16px;color:#2b2f36}
+.ibtn:hover{background:#f4f5f1}
+.fwrap{position:relative;flex:none}
+.fbtn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line,#e6e7e2);background:#fff;display:grid;place-items:center;cursor:pointer;color:#2b2f36;position:relative;transition:all .15s}
+.fbtn:hover{border-color:#b9bdb2}.fbtn.act{background:#0d0d0d;color:#c6e43c;border-color:#0d0d0d}.fbtn.on{box-shadow:0 0 0 3px rgba(198,228,60,.55)}
+.fbadge{position:absolute;top:-6px;right:-6px;background:#c6e43c;color:#0d0d0d;font-size:10px;font-weight:800;border-radius:99px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border:2px solid #fff}
+.fpanel{position:absolute;top:46px;left:0;z-index:60;width:min(540px,92vw);background:#fff;border:1px solid var(--line,#e6e7e2);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.16);padding:16px;display:flex;flex-direction:column;gap:14px;text-align:left;animation:fpin .14s ease-out}
+.fwrap.r .fpanel{left:auto;right:0}
+.fpanel .seg{flex-wrap:wrap}.fpanel .seg button{white-space:nowrap}
+@keyframes fpin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fgp{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:start}
+.fgp h5{margin:6px 0 0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:700}
+.fgp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fp-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line,#e6e7e2);padding-top:12px}
+.fpill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line,#e6e7e2);border-radius:99px;padding:5px 10px;white-space:nowrap;color:var(--ink2)}
+.fpill .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.fpill button{border:0;background:#eef0ea;border-radius:50%;width:16px;height:16px;line-height:14px;cursor:pointer;font-size:12px;padding:0;color:#555}
+.fpill button:hover{background:#e5a3a3;color:#fff}
+.sh{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}.sh-t{flex:1;min-width:0}.sh-t h3{margin:0 0 2px}
+.sh-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vtabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:none}.vtabs::-webkit-scrollbar{display:none}.vtabs button{white-space:nowrap}
+.dgrid{display:grid;grid-template-columns:minmax(260px,1fr) 1.3fr;gap:16px}
+.dw{display:grid;grid-template-columns:110px 1fr 64px 28px;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:10px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.dw:hover{background:#f6f7f3}.dw.on{background:#0d0d0d;color:#fff}.dw.on .dw-b{background:#2a2f1a}.dw.on .dw-b i{background:#c6e43c}.dw.on em{color:#cfd3c4}
+.dw-n{font-weight:600;font-size:13.5px}.dw b{text-align:right;font-size:13px}.dw em{font-style:normal;font-size:11px;color:var(--mute);text-align:right}
+.dw-b{height:10px;background:#f1f2ee;border-radius:99px;overflow:hidden;display:block}.dw-b i{display:block;height:100%;background:#6b8f00;border-radius:99px}
+.dtop{background:#f8f9f6;border-radius:14px;padding:12px 14px}.dtop h4{margin:0 0 6px;font-size:13.5px}
+.mp{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eceee8}.mp:last-child{border-bottom:0}
+.mp .dot{width:9px;height:9px;border-radius:50%;flex:none}.mp-b{flex:1;min-width:0;display:flex;flex-direction:column}.mp-b b{font-size:13px;line-height:1.3}.mp-b span{font-size:11.5px;color:var(--mute)}.mp-b a{color:#4d6a00;font-weight:600}.mp-v{font-size:13.5px;white-space:nowrap}
+.dd{border:1px solid var(--line,#e6e7e2);border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer}.dd:hover{background:#fafbf8}.dd.open{background:#fafbf8}
+.dd-h{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center}.dd-d{display:flex;flex-direction:column}.dd-d em{font-style:normal;font-size:11px;color:var(--mute)}.dd-v{text-align:right}.dd-t{margin-top:4px}
+.cseg{display:inline-flex;background:#f1f2ee;border-radius:12px;padding:3px;gap:2px}
+.cseg button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;border-radius:9px;padding:6px 9px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:#555}
+.cseg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.viz{margin-top:4px}.csvg{width:100%;height:auto;display:block}
+.pie{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.pie svg{flex:none;max-width:100%}
+.pleg{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}.pleg div{display:grid;grid-template-columns:12px 1fr 56px 70px;gap:8px;align-items:center;font-size:13px}
+.pleg i{width:12px;height:12px;border-radius:3px;display:block}.pleg b{text-align:right}.pleg em{font-style:normal;color:var(--mute);text-align:right;font-size:12px}
+.tbl-w{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px 10px;border-bottom:2px solid #e6e7e2}
+.tbl td{padding:8px 10px;border-bottom:1px solid #eef0ea}.tbl tbody tr:hover{background:#f8f9f6}.tbl tfoot td{font-weight:700;border-top:2px solid #e6e7e2}
+.tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
 .vf-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .vf-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);min-width:74px}
 .vf-r .chips,.row .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.vsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.vsum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .vs{background:#fff;border:1px solid var(--line,#e6e7e2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .vs b{font-size:22px;font-weight:800;letter-spacing:-.02em}.vs span{font-size:12px;color:var(--mute)}
 .vs.hot{background:linear-gradient(135deg,#0d0d0d,#2a2f1a);color:#fff;border-color:#0d0d0d}.vs.hot b{color:#c6e43c}.vs.hot span{color:#cfd3c4}
@@ -441,7 +484,7 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
 .hts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .ht{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:1px;text-align:center}.ht b{font-size:20px}.ht span{font-weight:700;font-size:13px}.ht em{font-style:normal;font-size:11px;opacity:.7}
 .ht.g{background:linear-gradient(135deg,#0d0d0d,#2a2f1a);color:#fff}.ht.g b{color:#c6e43c}.ht.b{background:#fbeaea;color:#7a2222}
-@media(max-width:700px){.why{grid-template-columns:1fr;margin-left:0}.vp-m{margin-left:0}.vp-s>span:last-child{display:none}.vf-l{min-width:0;width:100%}}
+@media(max-width:700px){.fgp{grid-template-columns:1fr;gap:6px}.fgp h5{margin:0}.vsum{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}.dw{grid-template-columns:92px 1fr 56px 22px}.dd-h{grid-template-columns:110px 1fr 60px}.cseg button span{display:none}.sh{flex-wrap:wrap}.sh-r{justify-content:flex-start}.vf-upd{display:none}.fpanel,.fwrap.r .fpanel{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:78vh;overflow:auto}.why{grid-template-columns:1fr;margin-left:0}.vp-m{margin-left:0}.vp-s>span:last-child{display:none}.vf-l{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -624,8 +667,8 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
     <div class="ptop"><div><h2>Redes &amp; virais</h2><div class="small muted">Instagram @cng.noticiasgoias · reels, feed, carrossel e stories · dados reais (Windsor.ai), atualizados a cada hora</div></div></div>
     <div id="vfMsg"></div>
     <div id="mtBody" class="hidden">
-      <div class="card vf-bar" id="vfBar"></div>
-      <div class="subtabs" id="vfTabs"><button data-t="rank" class="on">🔥 Mais e menos virais</button><button data-t="hours">⏰ Melhores e piores horários</button><button data-t="what">🧪 O que engaja mais</button></div>
+      <div class="vf-bar" id="vfBar"></div>
+      <div class="subtabs vtabs" id="vfTabs"><button data-t="rank" class="on">🔥 Virais</button><button data-t="days">📅 Melhores dias</button><button data-t="hours">⏰ Horários</button><button data-t="what">🧪 O que engaja</button><button data-t="adv">📊 Avançado</button></div>
       <div class="vsum" id="vfSum"></div>
       <div id="vfBody"></div>
     </div>
@@ -2146,7 +2189,7 @@ function renderHome(){
 try{document.querySelector('.logo').addEventListener('click',()=>{if(me)showView('inicio')})}catch(e){}
 /* ======================= REDES & VIRAIS (métricas reais · Windsor.ai) ======================= */
 let MET=null, metErr='', metTimer=null;
-const VF={per:'30',from:'',to:'',fmt:[],kind:'',topic:[],q:'',tab:'rank',sort:'viral',status:'',metric:'reach',show:20,open:null};
+const VF={per:'30',from:'',to:'',fmt:[],kind:'',topic:[],q:'',tab:'rank',sort:'viral',status:'',metric:'reach',show:20,open:null,fopen:null,dsel:null,dord:'best',dopen:null};
 const DOWS3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const FMT_LABEL={REELS:'Reels',FEED:'Feed',CAROUSEL:'Carrossel',STORY:'Story'};
 const FMT_ORDER=['REELS','FEED','CAROUSEL','STORY'];
@@ -2205,6 +2248,20 @@ function scorePosts(list){ // viralidade = alcance ÷ mediana do mesmo formato n
 }
 const STATUS={viral:['🔥 Viral','s-vi'],acima:['▲ Acima da média','s-up'],normal:['● Na média','s-nm'],abaixo:['▼ Abaixo da média','s-dn']};
 
+/* ---------- filtros recolhidos (funil) ---------- */
+const FUNNEL='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 1.5v-7z"/></svg>';
+function fBtn(key,count,panel,right){ const open=VF.fopen===key;
+  return `<div class="fwrap ${right?'r':''}"><button class="fbtn ${open?'on':''} ${count?'act':''}" data-fopen="${key}" title="Filtros" aria-label="Filtros" aria-expanded="${open}">${FUNNEL}${count?`<span class="fbadge">${count}</span>`:''}</button>
+    ${open?`<div class="fpanel" role="dialog">${panel()}<div class="fp-foot"><button class="btn ghost sm" data-fclear="${key}">Limpar</button><button class="btn sm" data-fclose>Pronto</button></div></div>`:''}</div>`; }
+const fGroup=(t,h)=>`<div class="fgp"><h5>${t}</h5><div>${h}</div></div>`;
+const pill=(t,rm)=>`<span class="fpill">${t}${rm?`<button data-rm="${esc(rm)}" aria-label="remover">×</button>`:''}</span>`;
+function secHead(title,sub,key,count,panel,pills){ return `<div class="sh"><div class="sh-t"><h3>${title}</h3>${sub?`<div class="small muted">${sub}</div>`:''}</div><div class="sh-r">${pills||''}${fBtn(key,count,panel,true)}</div></div>`; }
+function metricPanel(){ return fGroup('Medir por',`<div class="chips">${Object.entries(METRICS).map(([k,v])=>`<button class="chip sm ${VF.metric===k?'on':''}" data-met="${k}">${v.l}</button>`).join('')}</div>`); }
+const metricPill=()=>pill('📏 '+METRICS[VF.metric].l);
+if(!window._vfDoc){ window._vfDoc=1;
+  document.addEventListener('click',e=>{ if(!VF.fopen||!e.target.isConnected||e.target.closest('.fwrap')) return; VF.fopen=null; renderMet(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&VF.fopen){VF.fopen=null;renderMet()} }); }
+
 function renderMet(){
   const box=$('#mtBody'), el=$('#vfMsg'); const show=on=>{box.classList.toggle('hidden',!on); if(on) el.innerHTML='';};
   show(false);
@@ -2212,63 +2269,77 @@ function renderMet(){
   if(metErr){el.innerHTML=`<div class="banner bad">Erro: ${esc(metErr)}</div>`;return}
   if(!MET) return;
   const meta=MET.meta||{};
-  const upd=meta.at?`Atualizado em ${esc(meta.at)} · atualiza sozinho a cada hora`:'Ainda não atualizado';
+  const upd=meta.at?`atualizado ${esc(meta.at.slice(8,10)+'/'+meta.at.slice(5,7)+' '+meta.at.slice(11))}`:'ainda não atualizado';
   if(!MET.posts.length){ el.innerHTML=`<div class="card mt-empty"><h3>Conecte as métricas do Instagram</h3>
     <p>As métricas vêm do <b>Windsor.ai</b>, onde o Instagram <b>@cng.noticiasgoias</b> já está conectado. Falta colocar a <b>chave de API</b> do Windsor no sistema.</p>
     <ol><li>Entre em <b>onboard.windsor.ai</b> com a conta cngnoticiasgoias@gmail.com e copie a <b>API key</b>.</li><li>No sistema, vá em <b>Ajustes → Automações e métricas</b>, cole a chave e clique em <b>Salvar chave</b>.</li></ol>
     <div class="small muted">${upd}${meta.err?` · <span style="color:var(--bad)">${esc(meta.err)}</span>`:''}</div></div>`; return; }
   show(true);
   const all=prepPosts();
-  // ----- barra de filtros -----
-  const cnt=(k,v,fn)=>applyFilters(all,k).filter(fn).length;
+  const cnt=(k,fn)=>applyFilters(all,k).filter(fn).length;
   const topics=[...new Set(all.map(p=>p.topic))].sort((x,y)=>x==='Outros'?1:y==='Outros'?-1:x.localeCompare(y));
-  $('#vfBar').innerHTML=`
-    <div class="vf-r"><span class="vf-l">Período</span><div class="seg">${[['7','7 dias'],['30','30 dias'],['90','90 dias'],['all','Tudo'],['custom','Escolher']].map(([v,l])=>`<button data-per="${v}" class="${VF.per===v?'on':''}">${l}</button>`).join('')}</div>
-      ${VF.per==='custom'?`<input type="date" id="vfFrom" value="${VF.from||addDays(today(),-29)}" style="width:auto"> até <input type="date" id="vfTo" value="${VF.to||today()}" style="width:auto">`:''}
-      <span class="sp"></span><span class="small muted">${upd}${isAdmin?' · <a href="#" id="mtRef">atualizar agora</a>':''}</span></div>
-    <div class="vf-r"><span class="vf-l">Formato</span><div class="chips">
-      <button class="chip sm ${!VF.fmt.length?'on':''}" data-fmt="">Tudo <span class="cn">${cnt('fmt',0,()=>1)}</span></button>
-      ${FMT_ORDER.map(f=>`<button class="chip sm ${VF.fmt.includes(f)?'on':''}" data-fmt="${f}"><span class="dot" style="background:${FMT_COLOR[f]}"></span>${FMT_LABEL[f]} <span class="cn">${cnt('fmt',0,p=>p.fmt===f)}</span></button>`).join('')}</div></div>
-    <div class="vf-r"><span class="vf-l">Conteúdo</span><div class="chips">
-      ${[['','Tudo'],['noticia','Notícias'],['publi','Publis']].map(([v,l])=>`<button class="chip sm ${VF.kind===v?'on':''}" data-kind="${v}">${l} <span class="cn">${cnt('kind',0,p=>!v||(v==='publi'?p.publi:!p.publi))}</span></button>`).join('')}</div></div>
-    <div class="vf-r"><span class="vf-l">Tema</span><div class="chips">
-      <button class="chip sm ${!VF.topic.length?'on':''}" data-topic="">Todos</button>
-      ${topics.map(t=>`<button class="chip sm ${VF.topic.includes(t)?'on':''}" data-topic="${esc(t)}">${esc(t)} <span class="cn">${cnt('topic',0,p=>p.topic===t)}</span></button>`).join('')}</div></div>
-    <div class="vf-r"><span class="vf-l">Buscar</span><input type="text" id="vfQ" value="${esc(VF.q)}" placeholder="palavra na legenda: acidente, Rio Verde, cachorro…" style="max-width:420px"></div>`;
-  $('#vfBar').querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{VF.per=b.dataset.per;VF.show=20;renderMet()});
-  if($('#vfFrom')){$('#vfFrom').onchange=()=>{VF.from=$('#vfFrom').value;renderMet()};$('#vfTo').onchange=()=>{VF.to=$('#vfTo').value;renderMet()}}
-  $('#vfBar').querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{const v=b.dataset.fmt;VF.fmt=!v?[]:VF.fmt.includes(v)?VF.fmt.filter(x=>x!==v):[...VF.fmt,v];VF.show=20;renderMet()});
-  $('#vfBar').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{VF.kind=b.dataset.kind;VF.show=20;renderMet()});
-  $('#vfBar').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const v=b.dataset.topic;VF.topic=!v?[]:VF.topic.includes(v)?VF.topic.filter(x=>x!==v):[...VF.topic,v];VF.show=20;renderMet()});
-  $('#vfQ').oninput=()=>{VF.q=$('#vfQ').value;clearTimeout(VF._t);VF._t=setTimeout(()=>{renderMet();const i=$('#vfQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)};
-  const r=$('#mtRef'); if(r) r.onclick=ev=>{ev.preventDefault();refreshMet()};
+  const PER={'7':'7 dias','30':'30 dias','90':'90 dias','all':'Tudo','custom':'Período escolhido'};
+  const nF=(VF.per!=='30'?1:0)+VF.fmt.length+(VF.kind?1:0)+VF.topic.length+(VF.q.trim()?1:0);
+  const mainPanel=()=>fGroup('Período',`<div class="seg">${[['7','7 dias'],['30','30 dias'],['90','90 dias'],['all','Tudo'],['custom','Escolher']].map(([v,l])=>`<button data-per="${v}" class="${VF.per===v?'on':''}">${l}</button>`).join('')}</div>
+        ${VF.per==='custom'?`<div class="row" style="margin-top:8px;gap:6px"><input type="date" id="vfFrom" value="${VF.from||addDays(today(),-29)}" style="width:auto"> até <input type="date" id="vfTo" value="${VF.to||today()}" style="width:auto"></div>`:''}`)+
+    fGroup('Formato',`<div class="chips"><button class="chip sm ${!VF.fmt.length?'on':''}" data-fmt="">Tudo <span class="cn">${cnt('fmt',()=>1)}</span></button>
+      ${FMT_ORDER.map(f=>`<button class="chip sm ${VF.fmt.includes(f)?'on':''}" data-fmt="${f}"><span class="dot" style="background:${FMT_COLOR[f]}"></span>${FMT_LABEL[f]} <span class="cn">${cnt('fmt',p=>p.fmt===f)}</span></button>`).join('')}</div>`)+
+    fGroup('Conteúdo',`<div class="chips">${[['','Tudo'],['noticia','Notícias'],['publi','Publis']].map(([v,l])=>`<button class="chip sm ${VF.kind===v?'on':''}" data-kind="${v}">${l} <span class="cn">${cnt('kind',p=>!v||(v==='publi'?p.publi:!p.publi))}</span></button>`).join('')}</div>`)+
+    fGroup('Tema',`<div class="chips"><button class="chip sm ${!VF.topic.length?'on':''}" data-topic="">Todos</button>${topics.map(t=>`<button class="chip sm ${VF.topic.includes(t)?'on':''}" data-topic="${esc(t)}">${esc(t)} <span class="cn">${cnt('topic',p=>p.topic===t)}</span></button>`).join('')}</div>`)+
+    fGroup('Buscar na legenda',`<input type="text" id="vfQ" value="${esc(VF.q)}" placeholder="acidente, Rio Verde, cachorro…">`);
+  const pills=[pill('🗓 '+PER[VF.per]+(VF.per==='custom'?` (${fmtD(vfRange()[0])}–${fmtD(vfRange()[1])})`:''),VF.per!=='30'?'per':'')]
+    .concat(VF.fmt.map(f=>pill(`<span class="dot" style="background:${FMT_COLOR[f]}"></span>${FMT_LABEL[f]}`,'fmt:'+f)))
+    .concat(VF.kind?[pill(VF.kind==='publi'?'Publis':'Notícias','kind')]:[]).concat(VF.topic.map(t=>pill(esc(t),'topic:'+t)))
+    .concat(VF.q.trim()?[pill('“'+esc(VF.q.trim())+'”','q')]:[]).join('');
+  $('#vfBar').innerHTML=`${fBtn('main',nF,mainPanel)}<div class="fpills">${pills}</div><span class="sp"></span>
+    <span class="small muted vf-upd">${upd}</span>${isAdmin?`<button class="ibtn" id="mtRef" title="Atualizar agora" aria-label="Atualizar agora">↻</button>`:''}`;
   document.querySelectorAll('#vfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===VF.tab));
   const list=applyFilters(all); const base=scorePosts(list);
   // ----- resumo -----
   const tot=k=>list.reduce((a,p)=>a+(+p[k]||0),0); const reach=tot('reach'), eng=tot('eng');
   const nv=list.filter(p=>p.status==='viral').length;
   $('#vfSum').innerHTML=list.length?`
-    <div class="vs"><b>${nfmt(list.length)}</b><span>posts no filtro</span></div><div class="vs"><b>${kfmt(reach)}</b><span>alcance somado</span></div>
-    <div class="vs"><b>${kfmt(median(list.map(p=>p.reach)))}</b><span>alcance típico (mediana)</span></div><div class="vs"><b>${kfmt(eng)}</b><span>interações</span></div>
-    <div class="vs"><b>${reach?pct1(eng/reach):'—'}</b><span>taxa de engajamento</span></div><div class="vs hot"><b>${nv}</b><span>virais 🔥 (5x a média ou mais)</span></div>`:'';
+    <div class="vs"><b>${nfmt(list.length)}</b><span>posts</span></div><div class="vs"><b>${kfmt(reach)}</b><span>alcance somado</span></div>
+    <div class="vs"><b>${reach?pct1(eng/reach):'—'}</b><span>engajamento</span></div><div class="vs hot"><b>${nv} 🔥</b><span>posts virais</span></div>`:'';
   const body=$('#vfBody');
-  if(!list.length){body.innerHTML='<div class="card muted">Nenhum post com esses filtros.</div>';return}
-  if(VF.tab==='rank') renderRank(list,base,body);
+  if(!list.length){body.innerHTML='<div class="card muted">Nenhum post com esses filtros.</div>';}
+  else if(VF.tab==='rank') renderRank(list,base,body);
+  else if(VF.tab==='days') renderDays(list,body);
   else if(VF.tab==='hours') renderHours(list,body);
+  else if(VF.tab==='adv') renderAdv(list,body);
   else renderWhat(list,body);
+  wireMet(box);
   tipOn(box);
 }
+function wireMet(box){
+  const re=()=>{VF.show=20;renderMet()};
+  box.querySelectorAll('[data-fopen]').forEach(b=>b.onclick=()=>{VF.fopen=VF.fopen===b.dataset.fopen?null:b.dataset.fopen;renderMet()});
+  box.querySelectorAll('[data-fclose]').forEach(b=>b.onclick=()=>{VF.fopen=null;renderMet()});
+  box.querySelectorAll('[data-fclear]').forEach(b=>b.onclick=()=>{const k=b.dataset.fclear;
+    if(k==='main'){Object.assign(VF,{per:'30',from:'',to:'',fmt:[],kind:'',topic:[],q:''})} else if(k==='rank'){VF.sort='viral';VF.status=''} else if(k==='adv'){VF.adv={...ADV_DEF}} else {VF.metric='reach';VF.dord='best'} re()});
+  box.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{VF.per=b.dataset.per;re()});
+  if($('#vfFrom')){$('#vfFrom').onchange=()=>{VF.from=$('#vfFrom').value;re()};$('#vfTo').onchange=()=>{VF.to=$('#vfTo').value;re()}}
+  box.querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{const v=b.dataset.fmt;VF.fmt=!v?[]:VF.fmt.includes(v)?VF.fmt.filter(x=>x!==v):[...VF.fmt,v];re()});
+  box.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{VF.kind=b.dataset.kind;re()});
+  box.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const v=b.dataset.topic;VF.topic=!v?[]:VF.topic.includes(v)?VF.topic.filter(x=>x!==v):[...VF.topic,v];re()});
+  const q=$('#vfQ'); if(q){ q.oninput=()=>{VF.q=q.value;clearTimeout(VF._t);VF._t=setTimeout(()=>{re();const i=$('#vfQ');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},350)}; }
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.rm.split(/:(.*)/);
+    if(k==='per'){VF.per='30'} else if(k==='fmt') VF.fmt=VF.fmt.filter(x=>x!==v); else if(k==='topic') VF.topic=VF.topic.filter(x=>x!==v); else if(k==='kind') VF.kind=''; else if(k==='q') VF.q=''; else if(k==='status') VF.status=''; re()});
+  box.querySelectorAll('[data-met]').forEach(b=>b.onclick=()=>{VF.metric=b.dataset.met;renderMet()});
+  const r=$('#mtRef'); if(r) r.onclick=()=>refreshMet();
+}
+
 /* ---------- 1) Ranking com explicação ---------- */
+const SORTS={viral:['Mais virais',p=>-p.score],low:['Menos virais',p=>p.score],reach:['Mais alcance',p=>-p.reach],shares:['Mais compartilhados',p=>-p.shares],saved:['Mais salvos',p=>-p.saved],
+  comments:['Mais comentados',p=>-(p.comments+p.replies)],rate:['Maior taxa de engajamento',p=>-(p.reach?p.eng/p.reach:0)],follows:['Mais seguidores ganhos',p=>-p.follows],recent:['Mais recentes',p=>-new Date(String(p.ts).replace(/\+0000$/,'Z'))]};
 function renderRank(list,base,body){
-  const SORTS={viral:['Mais virais',p=>-p.score],low:['Menos virais',p=>p.score],reach:['Mais alcance',p=>-p.reach],shares:['Mais compartilhados',p=>-p.shares],saved:['Mais salvos',p=>-p.saved],
-    comments:['Mais comentados',p=>-(p.comments+p.replies)],rate:['Maior taxa de engajamento',p=>-(p.reach?p.eng/p.reach:0)],follows:['Mais seguidores ganhos',p=>-p.follows],recent:['Mais recentes',p=>-new Date(String(p.ts).replace(/\+0000$/,'Z'))]};
   let rows=list.filter(p=>!VF.status||p.status===VF.status).slice().sort((a,b)=>SORTS[VF.sort][1](a)-SORTS[VF.sort][1](b));
   const sc=k=>list.filter(p=>p.status===k).length;
-  body.innerHTML=`<div class="card">
-    <div class="row"><span class="vf-l">Mostrar</span><div class="chips">${Object.entries(SORTS).map(([k,[l]])=>`<button class="chip sm ${VF.sort===k?'on':''}" data-sort="${k}">${l}</button>`).join('')}</div></div>
-    <div class="row" style="margin-top:8px"><span class="vf-l">Situação</span><div class="chips"><button class="chip sm ${!VF.status?'on':''}" data-st="">Todos <span class="cn">${list.length}</span></button>
-      ${Object.entries(STATUS).map(([k,[l]])=>`<button class="chip sm ${VF.status===k?'on':''}" data-st="${k}">${l} <span class="cn">${sc(k)}</span></button>`).join('')}</div></div>
-    <div class="small muted" style="margin:8px 0 2px">“Viral” compara o alcance de cada post com o alcance típico do mesmo formato no período (Reels com Reels, Feed com Feed…). Clique num post para ver o que funcionou.</div>
+  const panel=()=>fGroup('Ordenar por',`<div class="chips">${Object.entries(SORTS).map(([k,[l]])=>`<button class="chip sm ${VF.sort===k?'on':''}" data-sort="${k}">${l}</button>`).join('')}</div>`)+
+    fGroup('Situação',`<div class="chips"><button class="chip sm ${!VF.status?'on':''}" data-st="">Todos <span class="cn">${list.length}</span></button>${Object.entries(STATUS).map(([k,[l]])=>`<button class="chip sm ${VF.status===k?'on':''}" data-st="${k}">${l} <span class="cn">${sc(k)}</span></button>`).join('')}</div>`)+
+    `<p class="small muted" style="margin:0">“Viral” compara o alcance de cada post com o típico do mesmo formato no período (Reels com Reels, Story com Story).</p>`;
+  const n=(VF.sort!=='viral'?1:0)+(VF.status?1:0);
+  body.innerHTML=`<div class="card">${secHead(SORTS[VF.sort][0],'clique num post para ver o que funcionou e como repetir','rank',n,panel,pill(SORTS[VF.sort][0])+(VF.status?pill(STATUS[VF.status][0],'status'):''))}
     <div id="vfList">${rows.slice(0,VF.show).map((p,i)=>postRow(p,i,base,list)).join('')}</div>
     ${rows.length>VF.show?`<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" id="vfMore">Ver mais (${rows.length-VF.show})</button></div>`:''}</div>`;
   body.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{VF.sort=b.dataset.sort;VF.show=20;renderMet()});
@@ -2333,8 +2404,6 @@ function whyPanel(p,base,list){
       <p class="small muted" style="margin-top:8px">Análise automática: compara este post com os outros ${FMT_LABEL[p.fmt].toLowerCase()} do mesmo filtro (alcance, compartilhamentos, salvos, comentários, horário, tema e legenda).</p></div></div>`;
 }
 /* ---------- 2) Melhores e piores horários ---------- */
-function metricSel(){return `<div class="row"><span class="vf-l">Medir por</span><div class="chips">${Object.entries(METRICS).map(([k,v])=>`<button class="chip sm ${VF.metric===k?'on':''}" data-met="${k}">${v.l}</button>`).join('')}</div></div>`}
-function wireMetric(body){body.querySelectorAll('[data-met]').forEach(b=>b.onclick=()=>{VF.metric=b.dataset.met;renderMet()})}
 function renderHours(list,body){
   const M=METRICS[VF.metric]; const posts=list.filter(p=>p.fmt!=='STORY'||VF.fmt.includes('STORY'));
   const by=h=>posts.filter(p=>p.sp.h===h).map(M.f);
@@ -2348,19 +2417,18 @@ function renderHours(list,body){
   const cells=[1,2,3,4,5,6,0].map(w=>bands.map(b=>cell(w,b))); const cmx=Math.max(...cells.flat().map(c=>c.v),1e-9);
   const RAMP=['#f3f8e1','#dbeba4','#b5d35c','#7fa61b','#4d6a00'];
   const tile=(x,cls)=>`<div class="ht ${cls}"><b>${hh(x.h)}</b><span>${M.fmt(x.v)}</span><em>${x.n} posts</em></div>`;
-  body.innerHTML=`<div class="card">${metricSel()}<div class="small muted" style="margin-top:6px">Valor típico (mediana) de ${M.l.toLowerCase()} dos posts publicados em cada horário. Horários com menos de 3 posts não entram no ranking.${VF.fmt.includes('STORY')?'':' Stories ficam de fora (filtre “Story” para vê-los).'}</div></div>
-    <div class="pgrid">
-      <div class="card"><h3>🏆 Melhores horários para engajar</h3><div class="hts">${best.map(x=>tile(x,'g')).join('')||'<p class="muted small">Poucos dados.</p>'}</div>
+  body.innerHTML=`<div class="card">${secHead('Melhores e piores horários',`valor típico (mediana) por horário · horários com menos de 3 posts ficam de fora${VF.fmt.includes('STORY')?'':' · stories só entram se filtrar “Story”'}`,'hours',VF.metric!=='reach'?1:0,metricPanel,metricPill())}
+    <div class="pgrid" style="margin-top:4px">
+      <div><h3>🏆 Melhores horários para engajar</h3><div class="hts">${best.map(x=>tile(x,'g')).join('')||'<p class="muted small">Poucos dados.</p>'}</div>
         <h3 style="margin-top:14px">⚠️ Piores horários</h3><div class="hts">${worst.map(x=>tile(x,'b')).join('')||'<p class="muted small">Poucos dados.</p>'}</div></div>
-      <div class="card"><h3>Por dia da semana</h3>${days.map(x=>`<div class="pr" data-tip="${DOWS[x.w]}: ${x.n} posts · ${M.fmt(x.v)}"><span class="nm">${DOWS[x.w]} <span class="muted">(${x.n})</span></span><span class="stk"><i style="width:${x.v/dmx*100}%;background:#2b2f36"></i></span><b class="vl" style="min-width:56px">${M.fmt(x.v)}</b></div>`).join('')}</div>
-    </div>
+      <div><h3>Por dia da semana</h3>${days.map(x=>`<div class="pr" data-tip="${DOWS[x.w]}: ${x.n} posts · ${M.fmt(x.v)}"><span class="nm">${DOWS[x.w]} <span class="muted">(${x.n})</span></span><span class="stk"><i style="width:${x.v/dmx*100}%;background:#2b2f36"></i></span><b class="vl" style="min-width:56px">${M.fmt(x.v)}</b></div>`).join('')}</div>
+    </div></div>
     <div class="card sec"><h3>Hora a hora</h3>
       <div class="vb an mt-h">${hrs.map(x=>`<div class="vc" data-tip="<b>${hh(x.h)}</b><br>${x.n} post(s)<br>${M.l}: ${M.fmt(x.v)}"><span class="vv"></span><span class="bw"><i style="height:${x.v/mx*100}%;${best.some(b=>b.h===x.h)?'background:linear-gradient(180deg,#c6e43c,#6b8f00)':worst.some(b=>b.h===x.h)?'background:#e5a3a3':''}"></i></span><span class="vl2">${x.h%2===0?x.h:''}</span></div>`).join('')}</div>
       <div class="legend" style="margin-top:8px"><span><i style="background:#6b8f00"></i>melhores</span><span><i style="background:#e5a3a3"></i>piores</span><span><i style="background:#2b2f36"></i>demais</span></div></div>
     <div class="card sec"><h3>Mapa de calor: dia × horário</h3>
       <table class="heat"><tr><th></th>${bands.map(b=>`<th>${String(b).padStart(2,'0')}h</th>`).join('')}</tr>${cells.map((row,ri)=>`<tr><th>${DOWS3[[1,2,3,4,5,6,0][ri]]}</th>${row.map((c,ci)=>`<td style="background:${c.n?RAMP[Math.min(4,Math.floor(c.v/cmx*4.999))]:'#f1f2f3'};height:26px" data-tip="${DOWS[[1,2,3,4,5,6,0][ri]]} ${String(bands[ci]).padStart(2,'0')}h–${String(bands[ci]+2).padStart(2,'0')}h<br>${c.n} posts · ${M.fmt(c.v)}"></td>`).join('')}</tr>`).join('')}</table>
       <div class="ramp"><span class="small muted">menos</span>${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')}<span class="small muted">mais</span></div></div>`;
-  wireMetric(body);
 }
 /* ---------- 3) O que engaja mais ---------- */
 function renderWhat(list,body){
@@ -2386,11 +2454,122 @@ function renderWhat(list,body){
   const k=top(byKind); if(k.length===2) ins.push(`<b>${k[0].k}</b> rendem ${k[1].v?(k[0].v/k[1].v).toFixed(1).replace('.',','):'muito'}× mais que ${k[1].k.toLowerCase()}.`);
   const q=top(byQ); if(q.length===2) ins.push(`Posts que <b>${q[0].k==='Termina com pergunta'?'terminam com pergunta':'não terminam com pergunta'}</b> foram melhor (${M.fmt(q[0].v)} contra ${M.fmt(q[1].v)}).`);
   const l=top(byLen); if(l.length>1) ins.push(`Legendas <b>${l[0].k.split(' ')[0].toLowerCase()}s</b> tiveram o melhor resultado.`);
-  body.innerHTML=`<div class="card">${metricSel()}<div class="small muted" style="margin-top:6px">Valor típico (mediana) por grupo, com os filtros aplicados. 🏆 = melhor grupo (com pelo menos 3 posts).</div>
-      ${ins.length?`<ul class="ins" style="margin-top:10px">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+  body.innerHTML=`<div class="card">${secHead('O que engaja mais','valor típico (mediana) por grupo · 🏆 = melhor grupo com pelo menos 3 posts','what',VF.metric!=='reach'?1:0,metricPanel,metricPill())}
+      ${ins.length?`<ul class="ins" style="margin-top:4px">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
     <div class="agrid">${panel('Por formato',byFmt,k=>FMT_COLOR[Object.keys(FMT_LABEL).find(x=>FMT_LABEL[x]===k)]||'#2b2f36')}${panel('Notícia × Publi',byKind,'#2b2f36')}${panel('Por tema',byTopic,'#6b8f00')}</div>
     <div class="agrid">${panel('Tamanho da legenda',byLen,'#2f5fd0','só feed e reels')}${panel('Pergunta no final',byQ,'#c13584','“E você…?”, “comente”…')}${panel('Gancho no começo',byHook,'#0e9f9a','“Um vídeo mostra…”, “impressiona”…')}</div>`;
-  wireMetric(body);
+}
+/* ---------- Melhores dias ---------- */
+function renderDays(list,body){
+  const M=METRICS[VF.metric]; const posts=list.filter(p=>p.fmt!=='STORY'||VF.fmt.includes('STORY'));
+  const W=[1,2,3,4,5,6,0].map(w=>{const ps=posts.filter(p=>dow(p.sp.date)===w);return {w,ps,n:ps.length,v:median(ps.map(M.f))}});
+  const rank=W.filter(x=>x.n>=3).sort((a,b)=>b.v-a.v); const best=rank[0], worst=rank.length>1?rank[rank.length-1]:null;
+  const sel=W.find(x=>x.w===VF.dsel&&x.n)||best||W.find(x=>x.n)||W[0];
+  const top=sel.ps.slice().sort((a,b)=>M.f(b)-M.f(a)).slice(0,6);
+  const mx=Math.max(...W.map(x=>x.v),1e-9);
+  const g={}; posts.forEach(p=>{(g[p.sp.date]=g[p.sp.date]||[]).push(p)});
+  const dv=ps=>VF.metric==='rate'?(()=>{const r=ps.reduce((a,p)=>a+p.reach,0);return r?ps.reduce((a,p)=>a+p.eng,0)/r:0})():ps.reduce((a,p)=>a+M.f(p),0);
+  const dates=Object.entries(g).map(([d,ps])=>({d,ps,n:ps.length,v:dv(ps)})).sort((a,b)=>VF.dord==='worst'?a.v-b.v:b.v-a.v).slice(0,8);
+  const dmx=Math.max(...dates.map(x=>x.v),1e-9);
+  const panel=()=>metricPanel()+fGroup('Dias campeões',`<div class="chips"><button class="chip sm ${VF.dord!=='worst'?'on':''}" data-dord="best">Melhores datas</button><button class="chip sm ${VF.dord==='worst'?'on':''}" data-dord="worst">Piores datas</button></div>`);
+  const mini=p=>{const l=safeUrl(p.link);return `<div class="mp"><span class="dot" style="background:${FMT_COLOR[p.fmt]}"></span><div class="mp-b"><b>${esc(p.title.slice(0,90))}</b><span>${fmtD(p.sp.date)} · ${hh(p.sp.h)} · ${FMT_LABEL[p.fmt]}${l?` · <a href="${esc(l)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</span></div><b class="mp-v">${M.fmt(M.f(p))}</b></div>`};
+  const ins=best&&worst?`<b>${DOWS[best.w]}</b> é o melhor dia: ${M.fmt(best.v)} por post${worst.v?`, ${(best.v/worst.v).toFixed(1).replace('.',',')}× ${DOWS[worst.w].toLowerCase()}, que é o mais fraco`:''}.`:'';
+  body.innerHTML=`<div class="card">${secHead('Melhores dias para postar',ins||'valor típico por post em cada dia da semana','days',(VF.metric!=='reach'?1:0)+(VF.dord==='worst'?1:0),panel,metricPill())}
+    <div class="dgrid"><div>${W.map(x=>`<button class="dw ${x.w===sel.w?'on':''}" data-dsel="${x.w}" data-tip="${DOWS[x.w]}: ${x.n} posts · ${M.fmt(x.v)} típico"><span class="dw-n">${best&&x.w===best.w?'🏆 ':worst&&x.w===worst.w?'⚠️ ':''}${DOWS[x.w]}</span><span class="dw-b"><i style="width:${x.v/mx*100}%"></i></span><b>${M.fmt(x.v)}</b><em>${x.n}</em></button>`).join('')}</div>
+      <div class="dtop"><h4>Posts que mais renderam · ${DOWS[sel.w].toLowerCase()}</h4>${top.map(mini).join('')||'<p class="muted small">Sem posts nesse dia.</p>'}</div></div></div>
+    <div class="card sec">${'<h3>'+(VF.dord==='worst'?'⚠️ Datas mais fracas':'🏆 Datas campeãs')+'</h3>'}<div class="small muted" style="margin:2px 0 8px">${VF.metric==='rate'?'taxa de engajamento do dia':M.l.toLowerCase()+' somado de todos os posts do dia'} · clique para ver os posts</div>
+      ${dates.map(x=>{const t=x.ps.slice().sort((a,b)=>M.f(b)-M.f(a));const open=VF.dopen===x.d;return `<div class="dd ${open?'open':''}" data-dopen="${x.d}"><div class="dd-h"><span class="dd-d"><b>${DOWS3[dow(x.d)]} ${fmtD(x.d)}</b><em>${x.n} posts</em></span><span class="dw-b"><i style="width:${x.v/dmx*100}%"></i></span><b class="dd-v">${M.fmt(x.v)}</b></div>
+        ${open?t.slice(0,8).map(mini).join(''):`<div class="small muted dd-t">destaque: ${esc(t[0].title.slice(0,80))} (${M.fmt(M.f(t[0]))})</div>`}</div>`}).join('')}</div>`;
+  body.querySelectorAll('[data-dsel]').forEach(b=>b.onclick=()=>{VF.dsel=+b.dataset.dsel;renderMet()});
+  body.querySelectorAll('[data-dord]').forEach(b=>b.onclick=()=>{VF.dord=b.dataset.dord;renderMet()});
+  body.querySelectorAll('[data-dopen]').forEach(b=>b.onclick=ev=>{if(ev.target.closest('a'))return;VF.dopen=VF.dopen===b.dataset.dopen?null:b.dataset.dopen;renderMet()});
+}
+/* ---------- Avançado: gráficos selecionáveis ---------- */
+const ADV_DEF={g:'fmt',m:'reach',calc:'sum',chart:'pie',split:false};
+VF.adv={...ADV_DEF};
+const PAL=['#4d6a00','#c13584','#2f5fd0','#0e9f9a','#e5392e','#b26a00','#6b4fd0','#2b2f36','#8aa82a','#d9467a','#64748b','#a16207'];
+function weekOf(d){const w=dow(d);return addDays(d,-((w+6)%7))}
+const ADV_G={fmt:['Formato',p=>FMT_LABEL[p.fmt]],topic:['Tema',p=>p.topic],kind:['Notícia × Publi',p=>p.publi?'Publis':'Notícias'],status:['Situação',p=>STATUS[p.status][0]],
+  dow:['Dia da semana',p=>DOWS[dow(p.sp.date)]],hour:['Horário',p=>hh(p.sp.h)],day:['Dia a dia',p=>p.sp.date],week:['Semana',p=>weekOf(p.sp.date)]};
+const ADV_M={reach:['Alcance',p=>p.reach],views:['Visualizações',p=>p.views],eng:['Interações',p=>p.eng],shares:['Compartilhamentos',p=>p.shares],saved:['Salvos',p=>p.saved],
+  comments:['Comentários',p=>p.comments+p.replies],follows:['Seguidores ganhos',p=>p.follows],count:['Quantidade de posts',()=>1],rate:['Taxa de engajamento',null]};
+const ADV_C={sum:'Soma',avg:'Média por post',med:'Mediana (típico)'};
+const CHARTS=[['pie','Pizza','<circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/>'],['bars','Barras','<path d="M4 6h12M4 12h16M4 18h8"/>'],['cols','Colunas','<path d="M6 20V10M12 20V4M18 20v-7"/>'],['line','Linha','<path d="M3 17l6-6 4 4 8-8"/>'],['table','Tabela','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>']];
+const ORD={dow:['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'],status:Object.values(STATUS).map(s=>s[0])};
+function advAgg(ps,A){ if(A.m==='count') return ps.length; if(A.m==='rate'){const r=ps.reduce((a,p)=>a+p.reach,0);return r?ps.reduce((a,p)=>a+p.eng,0)/r:0}
+  const v=ps.map(ADV_M[A.m][1]); return A.calc==='avg'?v.reduce((a,b)=>a+b,0)/(v.length||1):A.calc==='med'?median(v):v.reduce((a,b)=>a+b,0); }
+function advRows(list,A){ const fn=ADV_G[A.g][1]; const g={}; list.forEach(p=>{const k=fn(p);(g[k]=g[k]||[]).push(p)});
+  let rows=Object.entries(g).map(([k,ps])=>({k,ps,n:ps.length,v:advAgg(ps,A)}));
+  if(['day','week','hour'].includes(A.g)) rows.sort((a,b)=>a.k.localeCompare(b.k)); else if(ORD[A.g]) rows.sort((a,b)=>ORD[A.g].indexOf(a.k)-ORD[A.g].indexOf(b.k)); else rows.sort((a,b)=>b.v-a.v);
+  return rows; }
+const advLabel=(A,k)=>A.g==='day'?fmtD(k):A.g==='week'?'sem. '+fmtD(k):k;
+function colorFor(A,k,i){ if(A.g==='fmt'){const f=Object.keys(FMT_LABEL).find(x=>FMT_LABEL[x]===k);if(f)return FMT_COLOR[f]} if(A.g==='kind') return k==='Publis'?'#b26a00':'#4d6a00'; return PAL[i%PAL.length]; }
+function renderAdv(list,body){
+  const A=VF.adv; const fmtV=A.m==='rate'?pct1:kfmt; let note='';
+  let chart=A.chart; const additive=A.m!=='rate'&&(A.calc==='sum'||A.m==='count');
+  if(chart==='pie'&&!additive){ if(A.m==='rate'){chart='bars';note='A taxa de engajamento não se soma, por isso não cabe em pizza; mostrando em barras.'} else note='Na pizza o cálculo é sempre a <b>soma</b>.'; }
+  const Ap=chart==='pie'&&A.m!=='rate'?{...A,calc:'sum'}:A;
+  const rows=advRows(list,Ap); const total=rows.reduce((a,r)=>a+r.v,0);
+  const series=A.split&&['line','cols','table'].includes(chart)?FMT_ORDER.filter(f=>list.some(p=>p.fmt===f)).map(f=>({name:FMT_LABEL[f],color:FMT_COLOR[f],vals:rows.map(r=>{const ps=r.ps.filter(p=>p.fmt===f);return ps.length?advAgg(ps,Ap):0})})):null;
+  const panel=()=>fGroup('Agrupar por',`<div class="chips">${Object.entries(ADV_G).map(([k,[l]])=>`<button class="chip sm ${A.g===k?'on':''}" data-ag="${k}">${l}</button>`).join('')}</div>`)+
+    fGroup('Métrica',`<div class="chips">${Object.entries(ADV_M).map(([k,[l]])=>`<button class="chip sm ${A.m===k?'on':''}" data-am="${k}">${l}</button>`).join('')}</div>`)+
+    (A.m!=='rate'&&A.m!=='count'?fGroup('Cálculo',`<div class="chips">${Object.entries(ADV_C).map(([k,l])=>`<button class="chip sm ${A.calc===k?'on':''}" data-ac="${k}">${l}</button>`).join('')}</div>`):'')+
+    fGroup('Comparar',`<div class="chips"><button class="chip sm ${!A.split?'on':''}" data-asp="0">Tudo junto</button><button class="chip sm ${A.split?'on':''}" data-asp="1">Separar por formato</button></div><div class="small muted" style="margin-top:4px">vale para linha, colunas e tabela</div>`);
+  const nA=(A.g!==ADV_DEF.g?1:0)+(A.m!==ADV_DEF.m?1:0)+(A.calc!=='sum'?1:0)+(A.split?1:0);
+  const title=`${ADV_M[A.m][0]}${A.m==='rate'||A.m==='count'?'':' · '+ADV_C[Ap.calc].toLowerCase()} por ${ADV_G[A.g][0].toLowerCase()}`;
+  let viz='';
+  if(chart==='pie') viz=pieSVG(rows,A,fmtV,total);
+  else if(chart==='bars') viz=barsH(rows,A,fmtV);
+  else if(chart==='cols') viz=colsSVG(rows,A,fmtV,series);
+  else if(chart==='line') viz=lineSVG(rows,A,fmtV,series);
+  else viz=tableHTML(rows,A,fmtV,total,series,additive);
+  const lead=rows.slice().sort((a,b)=>b.v-a.v)[0];
+  const insight=lead&&rows.length>1?(additive&&total?`<b>${esc(advLabel(A,lead.k))}</b> concentra ${pct1(lead.v/total)} do total (${fmtV(lead.v)}).`:`Maior valor: <b>${esc(advLabel(A,lead.k))}</b> com ${fmtV(lead.v)}.`):'';
+  body.innerHTML=`<div class="card">${secHead(title,insight,'adv',nA,panel,`<div class="cseg" role="group" aria-label="Tipo de gráfico">${CHARTS.map(([k,l,ic])=>`<button class="${A.chart===k?'on':''}" data-ach="${k}" title="${l}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span>${l}</span></button>`).join('')}</div>`)}
+    ${note?`<div class="small muted" style="margin:-2px 0 8px">${note}</div>`:''}<div class="viz">${viz}</div></div>`;
+  const set=(k,v)=>{VF.adv={...VF.adv,[k]:v};renderMet()};
+  body.querySelectorAll('[data-ag]').forEach(b=>b.onclick=()=>set('g',b.dataset.ag));
+  body.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>set('m',b.dataset.am));
+  body.querySelectorAll('[data-ac]').forEach(b=>b.onclick=()=>set('calc',b.dataset.ac));
+  body.querySelectorAll('[data-asp]').forEach(b=>b.onclick=()=>set('split',b.dataset.asp==='1'));
+  body.querySelectorAll('[data-ach]').forEach(b=>b.onclick=()=>set('chart',b.dataset.ach));
+  const dl=$('#advCsv'); if(dl) dl.onclick=()=>{const head=['Grupo','Posts',...(series?series.map(s=>s.name):[ADV_M[A.m][0]])];
+    const lines=[head].concat(rows.map((r,i)=>[advLabel(A,r.k),r.n,...(series?series.map(s=>s.vals[i]):[r.v])].map(x=>typeof x==='number'?String(Math.round(x*1000)/1000).replace('.',','):x)));
+    const csv='﻿'+lines.map(l=>l.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(';')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`cng-${A.g}-${A.m}.csv`;a.click();};
+}
+function pieSVG(rows,A,fmtV,total){
+  let rs=rows.slice().sort((a,b)=>b.v-a.v); if(rs.length>8){const rest=rs.slice(7);rs=rs.slice(0,7).concat([{k:'Outros',n:rest.reduce((a,r)=>a+r.n,0),v:rest.reduce((a,r)=>a+r.v,0)}])}
+  if(!total) return '<p class="muted">Sem valores.</p>';
+  let a0=-Math.PI/2; const R=100,r=60,cx=120,cy=120;
+  const arcs=rs.map((x,i)=>{const fr=x.v/total; const a1=a0+fr*Math.PI*2; const big=fr>.5?1:0; const c=x.k==='Outros'?'#c9ccc4':colorFor(A,x.k,i);
+    const p=fr>=.9999?`M${cx} ${cy-R}A${R} ${R} 0 1 1 ${cx-.01} ${cy-R}L${cx-.01} ${cy-r}A${r} ${r} 0 1 0 ${cx} ${cy-r}Z`:
+      `M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}L${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}A${r} ${r} 0 ${big} 0 ${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)}Z`;
+    a0=a1; return {p,c,x,fr}; });
+  return `<div class="pie"><svg viewBox="0 0 240 240" width="240" height="240">${arcs.map(s=>`<path d="${s.p}" fill="${s.c}" stroke="#fff" stroke-width="2" data-tip="<b>${esc(advLabel(A,s.x.k))}</b><br>${fmtV(s.x.v)} · ${pct1(s.fr)}<br>${s.x.n} posts"/>`).join('')}
+    <text x="120" y="116" text-anchor="middle" font-size="22" font-weight="800" fill="#111">${fmtV(total)}</text><text x="120" y="136" text-anchor="middle" font-size="11" fill="#777">total</text></svg>
+    <div class="pleg">${arcs.map(s=>`<div><i style="background:${s.c}"></i><span>${esc(advLabel(A,s.x.k))}</span><b>${pct1(s.fr)}</b><em>${fmtV(s.x.v)}</em></div>`).join('')}</div></div>`;
+}
+function barsH(rows,A,fmtV){ const mx=Math.max(...rows.map(r=>r.v),1e-9); const rs=['day','week','hour','dow','status'].includes(A.g)?rows:rows.slice().sort((a,b)=>b.v-a.v);
+  return rs.map((r,i)=>`<div class="pr" data-tip="${esc(advLabel(A,r.k))}: ${fmtV(r.v)} · ${r.n} posts"><span class="nm">${esc(advLabel(A,r.k))} <span class="muted">(${r.n})</span></span><span class="stk"><i style="width:${r.v/mx*100}%;background:${colorFor(A,r.k,i)}"></i></span><b class="vl" style="min-width:64px">${fmtV(r.v)}</b></div>`).join(''); }
+function axisTicks(mx){ const raw=mx/4; const p=Math.pow(10,Math.floor(Math.log10(raw||1))); const s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=raw)||raw; return [0,1,2,3,4].map(i=>i*s); }
+function chartFrame(labels,mx,fmtV,inner,H=320){ const W=1000,L=64,B=34,T=10; const ticks=axisTicks(mx); const top=ticks[4]||1; const step=Math.max(1,Math.ceil(labels.length/14));
+  const x=i=>L+(W-L-10)*(i+.5)/labels.length, y=v=>T+(H-T-B)*(1-v/top);
+  return `<svg viewBox="0 0 ${W} ${H}" class="csvg">${ticks.map(t=>`<line x1="${L}" x2="${W-10}" y1="${y(t)}" y2="${y(t)}" stroke="#eceee8"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="#888">${fmtV(t)}</text>`).join('')}
+    ${labels.map((l,i)=>i%step===0?`<text x="${x(i)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#666">${esc(String(l).slice(0,12))}</text>`:'').join('')}${inner(x,y,(W-L-10)/labels.length)}</svg>`; }
+function colsSVG(rows,A,fmtV,series){ const labels=rows.map(r=>advLabel(A,r.k)); const ss=series||[{name:ADV_M[A.m][0],vals:rows.map(r=>r.v)}];
+  const mx=Math.max(...ss.flatMap(s=>s.vals),1e-9);
+  return chartFrame(labels,mx,fmtV,(x,y,bw)=>{const gw=bw*.72, w=gw/ss.length; return ss.map((s,si)=>s.vals.map((v,i)=>`<rect x="${x(i)-gw/2+si*w}" y="${y(v)}" width="${Math.max(1,w-1)}" height="${Math.max(0,y(0)-y(v))}" rx="3" fill="${series?s.color:colorFor(A,rows[i].k,i)}" data-tip="<b>${esc(labels[i])}</b>${series?' · '+s.name:''}<br>${fmtV(v)}"/>`).join('')).join('')})+(series?legend(ss):''); }
+function lineSVG(rows,A,fmtV,series){ const labels=rows.map(r=>advLabel(A,r.k)); const ss=series||[{name:ADV_M[A.m][0],color:'#4d6a00',vals:rows.map(r=>r.v)}];
+  const mx=Math.max(...ss.flatMap(s=>s.vals),1e-9);
+  return chartFrame(labels,mx,fmtV,(x,y)=>ss.map(s=>`<polyline fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" points="${s.vals.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+
+    s.vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${labels.length>40?2:3.5}" fill="#fff" stroke="${s.color}" stroke-width="2" data-tip="<b>${esc(labels[i])}</b>${series?' · '+s.name:''}<br>${fmtV(v)}"/>`).join('')).join(''))+(series?legend(ss):''); }
+const legend=ss=>`<div class="legend" style="margin-top:6px">${ss.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+function tableHTML(rows,A,fmtV,total,series,additive){
+  return `<div class="tbl-w"><table class="tbl"><thead><tr><th>${ADV_G[A.g][0]}</th><th>Posts</th>${series?series.map(s=>`<th>${s.name}</th>`).join(''):`<th>${ADV_M[A.m][0]}</th>${additive?'<th>% do total</th>':''}`}</tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><td>${esc(advLabel(A,r.k))}</td><td>${r.n}</td>${series?series.map(s=>`<td>${fmtV(s.vals[i])}</td>`).join(''):`<td><b>${fmtV(r.v)}</b></td>${additive?`<td>${total?pct1(r.v/total):'—'}</td>`:''}`}</tr>`).join('')}</tbody>
+    ${!series&&additive?`<tfoot><tr><td>Total</td><td>${rows.reduce((a,r)=>a+r.n,0)}</td><td><b>${fmtV(total)}</b></td><td>100%</td></tr></tfoot>`:''}</table></div>
+    <div style="margin-top:10px"><button class="btn ghost sm" id="advCsv">⬇ Baixar planilha (CSV)</button></div>`;
 }
 async function refreshMet(){ toast('Buscando métricas no Windsor…'); try{const r=await run('refreshMetrics',me,token);toast(r&&r.ok?`${r.posts} posts/stories atualizados`:(r&&r.msg)||'Pronto');loadMet()}catch(e){toast('Erro: '+errMsg(e))} }
 document.querySelectorAll('#vfTabs button').forEach(b=>b.onclick=()=>{VF.tab=b.dataset.t;renderMet()});
@@ -2429,7 +2608,7 @@ async function renderAutoStatus(){ const el=$('#aStatus'); if(!el) return;
   }catch(e){const m=errMsg(e);el.innerHTML=/inválida|not a function|automationStatus/i.test(m)?'⚠️ Para usar alertas, relatório e métricas, cole o <b>Code.gs v5</b> no Apps Script, rode <b>instalarAutomacoes</b> e publique uma Nova versão.':'Erro: '+esc(m)}
 }
 
-const APP_VERSION='v2026.12.04-virais';
+const APP_VERSION='v2026.12.04-filtros';
 try{$('#appVer').textContent=APP_VERSION;document.querySelector('.logo').title='Versão '+APP_VERSION}catch(e){}
 /* ======================= boot ======================= */
 gDate=today(); eDate=today();
