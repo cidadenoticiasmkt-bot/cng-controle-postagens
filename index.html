@@ -412,6 +412,36 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
 .mt-h{height:150px} .mt-h .vv{height:0} .mt-best{margin-top:8px;font-size:13px}
 .mt-empty ol{padding-left:18px} .mt-empty li{margin:6px 0}
 .sw{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:13.5px;cursor:pointer} .sw input{margin-top:3px;width:18px;height:18px;accent-color:#6b8f00} .sw small{color:var(--mute)}
+
+/* ---- Redes & virais ---- */
+.vf-bar{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.vf-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vf-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);min-width:74px}
+.vf-r .chips,.row .chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.vsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.vs{background:#fff;border:1px solid var(--line,#e6e7e2);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.vs b{font-size:22px;font-weight:800;letter-spacing:-.02em}.vs span{font-size:12px;color:var(--mute)}
+.vs.hot{background:linear-gradient(135deg,#0d0d0d,#2a2f1a);color:#fff;border-color:#0d0d0d}.vs.hot b{color:#c6e43c}.vs.hot span{color:#cfd3c4}
+.vp{border:1px solid var(--line,#e6e7e2);border-left:4px solid #d4d6d0;border-radius:12px;padding:10px 12px;margin-top:8px;cursor:pointer;background:#fff;transition:box-shadow .15s}
+.vp:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}.vp.open{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.vp.s-vi{border-left-color:#6b8f00}.vp.s-up{border-left-color:#c6e43c}.vp.s-nm{border-left-color:#c9ccc4}.vp.s-dn{border-left-color:#e5a3a3}
+.vp-h{display:flex;gap:10px;align-items:flex-start}
+.vp-i{flex:none;width:26px;height:26px;border-radius:50%;background:#f1f2ee;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink2)}
+.vp-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.vp-b>b{font-size:14px;line-height:1.3}.vp-b>span{font-size:12px;color:var(--mute)}
+.vp-b a{color:#4d6a00;font-weight:600}
+.vp-s{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.vp-s>b{font-size:18px;font-weight:800}.vp-s>span:last-child{font-size:10.5px;color:var(--mute)}
+.vb2{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.vb2.s-vi{background:#0d0d0d;color:#c6e43c}.vb2.s-up{background:#eef6d2;color:#4d6a00}.vb2.s-nm{background:#f1f2ee;color:var(--ink2)}.vb2.s-dn{background:#fbeaea;color:#a33}
+.vp-m{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 0 36px;font-size:11.5px;color:var(--mute)}.vp-m b{color:var(--ink,#111);font-size:13px;margin-right:4px}
+.fm{font-weight:700}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px 36px;cursor:default}
+.why-c{border-radius:12px;padding:12px 14px;font-size:13px}.why-c h4{margin:0 0 6px;font-size:13.5px}.why-c ul{margin:0;padding-left:18px}.why-c li{margin:5px 0;line-height:1.4}
+.why-c.g{background:#f3f8e1}.why-c.b{background:#fdf1f1}.why-c.r{background:#f4f5f7}
+.hts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.ht{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:1px;text-align:center}.ht b{font-size:20px}.ht span{font-weight:700;font-size:13px}.ht em{font-style:normal;font-size:11px;opacity:.7}
+.ht.g{background:linear-gradient(135deg,#0d0d0d,#2a2f1a);color:#fff}.ht.g b{color:#c6e43c}.ht.b{background:#fbeaea;color:#7a2222}
+@media(max-width:700px){.why{grid-template-columns:1fr;margin-left:0}.vp-m{margin-left:0}.vp-s>span:last-child{display:none}.vf-l{min-width:0;width:100%}}
 </style>
 </head>
 <body>
@@ -591,9 +621,14 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
 
   <!-- REDES (métricas) -->
   <section id="v-metricas" class="hidden">
-    <div class="ptop"><div><h2>Desempenho nas redes</h2><div class="small muted">dados reais do Instagram @cng.noticiasgoias (Windsor.ai)</div></div><span class="sp"></span>
-      <div class="seg" id="mtPer"><button data-p="7">7 dias</button><button data-p="30">30 dias</button><button data-p="60">60 dias</button></div></div>
-    <div id="mtBody"></div>
+    <div class="ptop"><div><h2>Redes &amp; virais</h2><div class="small muted">Instagram @cng.noticiasgoias · reels, feed, carrossel e stories · dados reais (Windsor.ai), atualizados a cada hora</div></div></div>
+    <div id="vfMsg"></div>
+    <div id="mtBody" class="hidden">
+      <div class="card vf-bar" id="vfBar"></div>
+      <div class="subtabs" id="vfTabs"><button data-t="rank" class="on">🔥 Mais e menos virais</button><button data-t="hours">⏰ Melhores e piores horários</button><button data-t="what">🧪 O que engaja mais</button></div>
+      <div class="vsum" id="vfSum"></div>
+      <div id="vfBody"></div>
+    </div>
   </section>
 
   <!-- DESEMPENHO -->
@@ -915,7 +950,7 @@ function enterApp(){
 const PROD_GROUP=['producao','desempenho','metricas','painel','relatorios','equipe'];
 const GRP_TABS=[
   {k:'p-dia',ic:'📋',t:'Resumo do dia'},{k:'p-ana',ic:'📊',t:'Análise por participante'},
-  {k:'desempenho',ic:'🎯',t:'Desempenho'},{k:'metricas',ic:'📣',t:'Redes (alcance)'},{k:'painel',ic:'📈',t:'Painel'},{k:'relatorios',ic:'🧾',t:'Relatórios'},{k:'equipe',ic:'👥',t:'Equipe'}];
+  {k:'desempenho',ic:'🎯',t:'Desempenho'},{k:'metricas',ic:'🔥',t:'Redes & virais'},{k:'painel',ic:'📈',t:'Painel'},{k:'relatorios',ic:'🧾',t:'Relatórios'},{k:'equipe',ic:'👥',t:'Equipe'}];
 function renderGrpTabs(){
   const el=$('#grpTabs'); if(!el) return;
   const on=PROD_GROUP.includes(view); el.classList.toggle('hidden',!on); if(!on) return;
@@ -2109,92 +2144,256 @@ function renderHome(){
 }
 
 try{document.querySelector('.logo').addEventListener('click',()=>{if(me)showView('inicio')})}catch(e){}
-/* ======================= REDES: MÉTRICAS REAIS (Windsor.ai) ======================= */
-let MET=null, metErr='', metPer=30;
+/* ======================= REDES & VIRAIS (métricas reais · Windsor.ai) ======================= */
+let MET=null, metErr='', metTimer=null;
+const VF={per:'30',from:'',to:'',fmt:[],kind:'',topic:[],q:'',tab:'rank',sort:'viral',status:'',metric:'reach',show:20,open:null};
 const DOWS3=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const FMT_LABEL={REELS:'Reels',FEED:'Feed',CAROUSEL:'Carrossel',STORY:'Story'};
+const FMT_ORDER=['REELS','FEED','CAROUSEL','STORY'];
+const FMT_COLOR={REELS:'#c13584',FEED:'#2f5fd0',CAROUSEL:'#0e9f9a',STORY:'#b26a00'};
+const TOPICS=[
+  ['Animais e natureza',/\b(animal|animais|cachorr|c[aã]o\b|cadela|gat[oa]|filhote|jacar[eé]|sucuri|cobra|serpente|on[cç]a|macaco|tatu|quati|tubar|peixe|p[aá]ssaro|bugio|pet\b|natureza|vida selvagem|cavalo|carneiro)/i],
+  ['Polícia e crime',/\b(pol[ií]cia|pm\b|gcm|romu|pres[oa]s?\b|pris[aã]o|mandado|tr[a4]fico|dr[o0]gas|homic|f[a4]c[a4]d|m[o0]rt[eo]|m[o0]rreu|m[4a]t[a4]r|assalt|furt|roub|feminic|viol[e3]ncia|agre[sd]|delegacia|suspeit|flagrante|3stupr|4bus|crime)/i],
+  ['Trânsito e acidentes',/\b(acidente|colis[aã]o|capot|batida|atropel|motociclista|carreta|br-?\d|go-?\d|rodovia|tr[aâ]nsito|bafômetro|embriag|ponte)/i],
+  ['Rio Verde e região',/\b(rio verde|rioverde|jata[ií]|santa helena|mineiros|acre[uú]na|quirin[oó]polis|montividiu|sudoeste goiano|lagoa do bauzinho)/i],
+  ['Goiás',/\b(goi[aâ]nia|an[aá]polis|goi[aá]s\b|aparecida de goi[aâ]nia|senador canedo|entorno)/i],
+  ['Clima e tempo',/\b(chuva|temporal|ventania|tempestade|calor|frio|previs[aã]o do tempo|granizo|enchente|alagament|defesa civil)/i],
+  ['Ciência e curiosidades',/\b(ci[eê]ncia|cientistas|estudo|pesquis|nasa|esp[eé]cie|descobr|curiosidade|universidade)/i],
+  ['Economia e agro',/\b(economia|pib|exporta|soja|milho|agro|safra|d[oó]lar|juros|selic|empr[eé]stimo|cr[eé]dito|emprego|vagas)/i],
+  ['Política',/\b(prefeit|vereador|deputad|governador|secret[aá]ri|c[aâ]mara|elei[cç]|pol[ií]tic|senado|congresso|trump)/i],
+  ['Esporte',/\b(futebol|atl[eé]tico|vila nova|goi[aá]s esporte|campeonato|s[eé]rie [ab]|gol\b|jogo\b|esporte)/i]
+];
+function topicOf(p){ if(p.product==='STORY') return 'Stories'; const t=String(p.caption||''); for(const [n,re] of TOPICS){ if(re.test(t)) return n } return 'Outros'; }
+function isPubli(p){ const m=String(p.caption||'').match(/^\s*Siga:\s*@([\w.]+)/i); return !!(m&&!/cng\.noticiasgoias/i.test(m[1])) }
+function fmtOf(p){ if(p.product==='STORY'||p.type==='STORY') return 'STORY'; if(p.type==='CAROUSEL_ALBUM') return 'CAROUSEL'; if(p.product==='REELS'||p.type==='REELS'||p.type==='VIDEO') return 'REELS'; return 'FEED'; }
 function spParts(ts){ const d=new Date(String(ts).replace(/\+0000$/,'Z')); if(isNaN(d)) return null;
   const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d); const o={}; p.forEach(x=>o[x.type]=x.value);
   return {date:`${o.year}-${o.month}-${o.day}`,h:o.hour==='24'?0:+o.hour,m:+o.minute}; }
 const nfmt=n=>Number(n||0).toLocaleString('pt-BR');
-const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e4?Math.round(n/1e3)+' mil':nfmt(n);
+const kfmt=n=>n>=1e6?(n/1e6).toFixed(1).replace('.',',')+' mi':n>=1e4?Math.round(n/1e3)+' mil':n>=1e3?(n/1e3).toFixed(1).replace('.',',')+' mil':nfmt(Math.round(n));
+const pct1=x=>(x*100).toFixed(1).replace('.',',')+'%';
+function median(a){const s=a.filter(x=>x!=null&&!isNaN(x)).sort((x,y)=>x-y);if(!s.length)return 0;const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2}
 function shortcode(u){const m=String(u||'').match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);return m?m[1]:null}
-async function openMet(){ $('#mtBody').innerHTML='<p class="muted">Carregando métricas…</p>';
-  try{ MET=await run('getMetrics',me,token); metErr=''; }catch(e){ MET=null; const m=errMsg(e); metErr=/inválida|not a function|getMetrics/i.test(m)?'upd':m; }
+function titleOf(p){ if(p.fmt==='STORY') return `Story de ${DOWS3[dow(p.sp.date)]} ${fmtD(p.sp.date)} às ${String(p.sp.h).padStart(2,'0')}:${String(p.sp.m).padStart(2,'0')}`;
+  return String(p.caption||'').replace(/^\s*Siga:\s*@[\w.]+(\s+@[\w.]+)*\s*/i,'').split('\n').map(x=>x.replace(/^[^\wÀ-ú]+/,'').trim()).find(x=>x.length>3)||'(sem legenda)'; }
+const METRICS={reach:{l:'Alcance',f:p=>p.reach,fmt:kfmt},eng:{l:'Interações',f:p=>p.eng,fmt:kfmt},rate:{l:'Taxa de engajamento',f:p=>p.reach?p.eng/p.reach:0,fmt:pct1},shares:{l:'Compartilhamentos',f:p=>p.shares,fmt:kfmt},views:{l:'Visualizações',f:p=>p.views,fmt:kfmt}};
+
+async function openMet(){ await loadMet(); clearInterval(metTimer); metTimer=setInterval(()=>{ if(view==='metricas'&&document.visibilityState!=='hidden') loadMet(true) },5*60*1000); }
+async function loadMet(quiet){ if(!quiet&&!MET){ $('#vfMsg').innerHTML='<p class="muted">Carregando métricas…</p>'; }
+  try{ MET=await run('getMetrics',me,token); metErr=''; }catch(e){ if(quiet) return; MET=null; const m=errMsg(e); metErr=/inválida|not a function|getMetrics/i.test(m)?'upd':m; }
   renderMet(); }
+function prepPosts(){
+  const all=(MET&&MET.posts||[]).map(p=>{const sp=spParts(p.ts);return sp?{...p,sp,fmt:fmtOf(p)}:null}).filter(Boolean);
+  all.forEach(p=>{p.topic=topicOf(p);p.publi=isPubli(p);p.title=titleOf(p);p.code=shortcode(p.link)});
+  // ligação com o registro (autor)
+  const byCode={}; allEntries().forEach(e=>{const c=shortcode(e.link);if(c)byCode[c]=e});
+  Object.values(repCache||{}).forEach(l=>(l||[]).forEach(e=>{const c=shortcode(e.link);if(c&&!byCode[c])byCode[c]=e}));
+  all.forEach(p=>{p.reg=p.code?byCode[p.code]:null});
+  return all;
+}
+function vfRange(){ const t=today(); if(VF.per==='custom') return [VF.from||addDays(t,-29),VF.to||t]; if(VF.per==='all') return ['2000-01-01',t]; return [addDays(t,-(+VF.per)+1),t]; }
+function applyFilters(all,skip){
+  const [a,b]=vfRange(); const q=VF.q.trim().toLowerCase();
+  return all.filter(p=>p.sp.date>=a&&p.sp.date<=b&&(skip==='fmt'||!VF.fmt.length||VF.fmt.includes(p.fmt))&&
+    (skip==='kind'||!VF.kind||(VF.kind==='publi'?p.publi:!p.publi))&&(skip==='topic'||!VF.topic.length||VF.topic.includes(p.topic))&&
+    (!q||(p.caption+' '+p.title).toLowerCase().includes(q)));
+}
+function scorePosts(list){ // viralidade = alcance ÷ mediana do mesmo formato no período
+  const base={}; FMT_ORDER.forEach(f=>base[f]=median(list.filter(p=>p.fmt===f).map(p=>p.reach)));
+  list.forEach(p=>{const m=base[p.fmt]||1;p.score=p.reach/m;p.status=p.score>=5?'viral':p.score>=1.5?'acima':p.score>=0.5?'normal':'abaixo'});
+  return base;
+}
+const STATUS={viral:['🔥 Viral','s-vi'],acima:['▲ Acima da média','s-up'],normal:['● Na média','s-nm'],abaixo:['▼ Abaixo da média','s-dn']};
+
 function renderMet(){
-  document.querySelectorAll('#mtPer button').forEach(b=>b.classList.toggle('on',+b.dataset.p===metPer));
-  const el=$('#mtBody');
-  if(metErr==='upd'){el.innerHTML=`<div class="banner warn">Para ver as métricas, o Apps Script precisa do Code.gs novo (v5). Depois de colar, rode <b>instalarAutomacoes</b> e publique uma Nova versão.</div>`;return}
+  const box=$('#mtBody'), el=$('#vfMsg'); const show=on=>{box.classList.toggle('hidden',!on); if(on) el.innerHTML='';};
+  show(false);
+  if(metErr==='upd'){el.innerHTML=`<div class="banner warn">Para ver as métricas, o Apps Script precisa do Code.gs novo (v6). Depois de colar, rode <b>instalarAutomacoes</b> e publique uma Nova versão.</div>`;return}
   if(metErr){el.innerHTML=`<div class="banner bad">Erro: ${esc(metErr)}</div>`;return}
   if(!MET) return;
   const meta=MET.meta||{};
-  const info=`<div class="small muted">${meta.at?`Atualizado em ${esc(meta.at)}`:'Ainda não atualizado'}${meta.err?` · <span style="color:var(--bad)">último erro: ${esc(meta.err)}</span>`:''}${isAdmin?' · <a href="#" id="mtRef">atualizar agora</a>':''}</div>`;
+  const upd=meta.at?`Atualizado em ${esc(meta.at)} · atualiza sozinho a cada hora`:'Ainda não atualizado';
   if(!MET.posts.length){ el.innerHTML=`<div class="card mt-empty"><h3>Conecte as métricas do Instagram</h3>
-    <p>As métricas vêm do <b>Windsor.ai</b>, onde o Instagram <b>@cng.noticiasgoias</b> já está conectado. Falta só colocar a <b>chave de API</b> do Windsor no sistema.</p>
-    <ol><li>Entre em <b>onboard.windsor.ai</b> com a conta cngnoticiasgoias@gmail.com e copie a <b>API key</b> (menu da conta → API key).</li>
-    <li>Aqui no sistema, vá em <b>Ajustes → Automações e métricas</b>, cole a chave e clique em <b>Salvar chave</b>.</li></ol>${info}</div>`;
-    const r=$('#mtRef'); if(r) r.onclick=ev=>{ev.preventDefault();refreshMet()}; return; }
-  const lim=addDays(today(),-metPer+1);
-  const posts=MET.posts.map(p=>({...p,sp:spParts(p.ts)})).filter(p=>p.sp&&p.sp.date>=lim);
-  const own=posts; const n=own.length||1;
-  const tot=k=>own.reduce((a,p)=>a+(+p[k]||0),0);
-  const reach=tot('reach'), views=tot('views'), eng=tot('eng'), shares=tot('shares');
-  const rate=reach?eng/reach*100:0;
-  // ligação com os registros (pelo link)
-  const byCode={}; allEntries().forEach(e=>{const c=shortcode(e.link);if(c)byCode[c]=e});
-  Object.values(repCache||{}).forEach(l=>(l||[]).forEach(e=>{const c=shortcode(e.link);if(c&&!byCode[c])byCode[c]=e}));
-  own.forEach(p=>{p.code=shortcode(p.link);p.reg=p.code?byCode[p.code]:null});
-  const matched=own.filter(p=>p.reg);
-  // melhores horários
-  const hr=Array(24).fill(0).map(()=>({n:0,r:0}));
-  own.forEach(p=>{hr[p.sp.h].n++;hr[p.sp.h].r+=p.reach});
-  const med=arr=>{const s=arr.slice().sort((a,b)=>a-b);return s.length?s[Math.floor(s.length/2)]:0};
-  const hrMed=Array(24).fill(0).map((_,h)=>med(own.filter(p=>p.sp.h===h).map(p=>p.reach)));
-  const hmx=Math.max(1,...hrMed); const best=hrMed.map((v,h)=>({h,v,c:hr[h].n})).filter(x=>x.c>=2).sort((a,b)=>b.v-a.v).slice(0,3);
-  // formatos
-  const fmtName={REELS:'Reels',VIDEO:'Vídeo',IMAGE:'Imagem',CAROUSEL_ALBUM:'Carrossel'};
-  const fm={}; own.forEach(p=>{const k=fmtName[p.type]||p.type||'Outro';(fm[k]=fm[k]||[]).push(p.reach)});
-  const fmRows=Object.entries(fm).map(([k,v])=>({k,n:v.length,med:med(v)})).sort((a,b)=>b.med-a.med); const fmx=Math.max(1,...fmRows.map(x=>x.med));
-  // publi x notícia (legenda que não começa com "Siga: @cng" e marca outra conta)
-  const isPubli=p=>{const m=String(p.caption).match(/^Siga:\s*@([\w.]+)/i);return m&&!/cng\.noticiasgoias/i.test(m[1])};
-  const pub=own.filter(isPubli), notic=own.filter(p=>!isPubli(p));
-  // por funcionário
-  const pp={}; matched.forEach(p=>{const a=p.reg.autor;(pp[a]=pp[a]||{n:0,r:0,e:0,list:[]});pp[a].n++;pp[a].r+=p.reach;pp[a].e+=p.eng;pp[a].list.push(p.reach)});
-  const ppRows=Object.entries(pp).map(([a,x])=>({a,...x,med:med(x.list)})).sort((x,y)=>y.r-x.r); const pmx=Math.max(1,...ppRows.map(x=>x.r));
-  const top=own.slice().sort((a,b)=>b.reach-a.reach).slice(0,10);
-  const first=t=>esc(String(t||'').replace(/^Siga:\s*@[\w.]+\s*/i,'').split('\n').find(x=>x.trim())||'(sem legenda)').slice(0,110);
-  el.innerHTML=`
-    <div class="mhero">
-      <div><div class="dh-k">Alcance no Instagram · últimos ${metPer} dias</div><div class="dh-n">${kfmt(reach)}</div>
-        <div class="dh-s">${nfmt(own.length)} posts · média de <b>${kfmt(Math.round(reach/n))}</b> pessoas por post · mediana <b>${kfmt(med(own.map(p=>p.reach)))}</b></div>${info}</div>
-      <div class="mh-g">
-        <div><b>${kfmt(views)}</b><span>visualizações</span></div><div><b>${kfmt(eng)}</b><span>interações</span></div>
-        <div><b>${kfmt(shares)}</b><span>compartilhamentos</span></div><div><b>${rate.toFixed(1).replace('.',',')}%</b><span>taxa de engajamento</span></div>
-      </div>
-    </div>
-    <div class="pgrid">
-      <div class="card"><h3>🏆 Posts que mais performaram</h3><div class="small muted" style="margin:2px 0 8px">por alcance · clique para abrir no Instagram</div>
-        <div class="tp">${top.map((p,i)=>`<a class="tp-r" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener"><span class="tp-i">${i+1}</span>
-          <span class="tp-b"><b>${first(p.caption)}</b><span>${DOWS3[dow(p.sp.date)]} ${fmtD(p.sp.date)} às ${String(p.sp.h).padStart(2,'0')}:${String(p.sp.m).padStart(2,'0')} · ${fmtName[p.type]||p.type}${p.reg?` · por <b>${esc(p.reg.autor)}</b>`:''}${isPubli(p)?' · <span class="pill">publi</span>':''}</span></span>
-          <span class="tp-v"><b>${kfmt(p.reach)}</b><span>alcance</span><em>${kfmt(p.eng)} interações</em></span></a>`).join('')}</div></div>
-      <div class="card"><h3>⏰ Melhor horário de verdade</h3><div class="small muted" style="margin:2px 0 8px">alcance típico (mediana) dos posts publicados em cada hora</div>
-        <div class="vb an mt-h">${hrMed.map((v,h)=>`<div class="vc" data-tip="<b>${hh(h)}</b><br>${hr[h].n} post(s)<br>mediana: ${nfmt(v)} de alcance"><span class="vv"></span><span class="bw"><i style="height:${v/hmx*100}%;${best.some(b=>b.h===h)?'background:linear-gradient(180deg,#c6e43c,#6b8f00)':''}"></i></span><span class="vl2">${h%2===0?h:''}</span></div>`).join('')}</div>
-        ${best.length?`<div class="mt-best">Melhores horários: ${best.map(b=>`<span class="pill ok">${hh(b.h)} · ${kfmt(b.v)}</span>`).join(' ')}</div>`:''}
-        <h3 style="margin-top:16px">Formato que mais alcança</h3>
-        ${fmRows.map(x=>`<div class="pr" data-tip="${x.n} posts · mediana ${nfmt(x.med)}"><span class="nm">${esc(x.k)} <span class="muted">(${x.n})</span></span><span class="stk"><i style="width:${x.med/fmx*100}%;background:#2b2f36"></i></span><b class="vl">${kfmt(x.med)}</b></div>`).join('')}
-        <div class="small muted" style="margin-top:6px">Notícias: mediana ${kfmt(med(notic.map(p=>p.reach)))} · Publis: mediana ${kfmt(med(pub.map(p=>p.reach)))}</div>
-      </div>
-    </div>
-    <div class="card sec"><h3>👥 Alcance por funcionário</h3>
-      <div class="small muted" style="margin:2px 0 8px">${matched.length} de ${own.length} posts estão ligados a um registro pelo <b>link</b>. Quanto mais a equipe registrar o link, mais completo fica.</div>
-      ${ppRows.length?ppRows.map(x=>`<div class="tm2"><span class="pc-av sm" style="background:${colorOf(x.a)}">${esc(x.a[0])}</span><div class="tm2-id"><b>${esc(x.a)}</b><span>${x.n} post(s) com link</span></div>
-        <div class="tm2-bar"><i style="width:${x.r/pmx*100}%"></i><b>${kfmt(x.r)}</b><span>alcance somado</span></div><div class="tm2-m"><span>mediana ${kfmt(x.med)}</span><span>${kfmt(x.e)} interações</span></div></div>`).join(''):'<p class="muted small">Nenhum post deste período tem o link registrado no sistema.</p>'}
-    </div>`;
+    <p>As métricas vêm do <b>Windsor.ai</b>, onde o Instagram <b>@cng.noticiasgoias</b> já está conectado. Falta colocar a <b>chave de API</b> do Windsor no sistema.</p>
+    <ol><li>Entre em <b>onboard.windsor.ai</b> com a conta cngnoticiasgoias@gmail.com e copie a <b>API key</b>.</li><li>No sistema, vá em <b>Ajustes → Automações e métricas</b>, cole a chave e clique em <b>Salvar chave</b>.</li></ol>
+    <div class="small muted">${upd}${meta.err?` · <span style="color:var(--bad)">${esc(meta.err)}</span>`:''}</div></div>`; return; }
+  show(true);
+  const all=prepPosts();
+  // ----- barra de filtros -----
+  const cnt=(k,v,fn)=>applyFilters(all,k).filter(fn).length;
+  const topics=[...new Set(all.map(p=>p.topic))].sort((x,y)=>x==='Outros'?1:y==='Outros'?-1:x.localeCompare(y));
+  $('#vfBar').innerHTML=`
+    <div class="vf-r"><span class="vf-l">Período</span><div class="seg">${[['7','7 dias'],['30','30 dias'],['90','90 dias'],['all','Tudo'],['custom','Escolher']].map(([v,l])=>`<button data-per="${v}" class="${VF.per===v?'on':''}">${l}</button>`).join('')}</div>
+      ${VF.per==='custom'?`<input type="date" id="vfFrom" value="${VF.from||addDays(today(),-29)}" style="width:auto"> até <input type="date" id="vfTo" value="${VF.to||today()}" style="width:auto">`:''}
+      <span class="sp"></span><span class="small muted">${upd}${isAdmin?' · <a href="#" id="mtRef">atualizar agora</a>':''}</span></div>
+    <div class="vf-r"><span class="vf-l">Formato</span><div class="chips">
+      <button class="chip sm ${!VF.fmt.length?'on':''}" data-fmt="">Tudo <span class="cn">${cnt('fmt',0,()=>1)}</span></button>
+      ${FMT_ORDER.map(f=>`<button class="chip sm ${VF.fmt.includes(f)?'on':''}" data-fmt="${f}"><span class="dot" style="background:${FMT_COLOR[f]}"></span>${FMT_LABEL[f]} <span class="cn">${cnt('fmt',0,p=>p.fmt===f)}</span></button>`).join('')}</div></div>
+    <div class="vf-r"><span class="vf-l">Conteúdo</span><div class="chips">
+      ${[['','Tudo'],['noticia','Notícias'],['publi','Publis']].map(([v,l])=>`<button class="chip sm ${VF.kind===v?'on':''}" data-kind="${v}">${l} <span class="cn">${cnt('kind',0,p=>!v||(v==='publi'?p.publi:!p.publi))}</span></button>`).join('')}</div></div>
+    <div class="vf-r"><span class="vf-l">Tema</span><div class="chips">
+      <button class="chip sm ${!VF.topic.length?'on':''}" data-topic="">Todos</button>
+      ${topics.map(t=>`<button class="chip sm ${VF.topic.includes(t)?'on':''}" data-topic="${esc(t)}">${esc(t)} <span class="cn">${cnt('topic',0,p=>p.topic===t)}</span></button>`).join('')}</div></div>
+    <div class="vf-r"><span class="vf-l">Buscar</span><input type="text" id="vfQ" value="${esc(VF.q)}" placeholder="palavra na legenda: acidente, Rio Verde, cachorro…" style="max-width:420px"></div>`;
+  $('#vfBar').querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>{VF.per=b.dataset.per;VF.show=20;renderMet()});
+  if($('#vfFrom')){$('#vfFrom').onchange=()=>{VF.from=$('#vfFrom').value;renderMet()};$('#vfTo').onchange=()=>{VF.to=$('#vfTo').value;renderMet()}}
+  $('#vfBar').querySelectorAll('[data-fmt]').forEach(b=>b.onclick=()=>{const v=b.dataset.fmt;VF.fmt=!v?[]:VF.fmt.includes(v)?VF.fmt.filter(x=>x!==v):[...VF.fmt,v];VF.show=20;renderMet()});
+  $('#vfBar').querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{VF.kind=b.dataset.kind;VF.show=20;renderMet()});
+  $('#vfBar').querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{const v=b.dataset.topic;VF.topic=!v?[]:VF.topic.includes(v)?VF.topic.filter(x=>x!==v):[...VF.topic,v];VF.show=20;renderMet()});
+  $('#vfQ').oninput=()=>{VF.q=$('#vfQ').value;clearTimeout(VF._t);VF._t=setTimeout(()=>{renderMet();const i=$('#vfQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)},300)};
   const r=$('#mtRef'); if(r) r.onclick=ev=>{ev.preventDefault();refreshMet()};
-  tipOn(el);
+  document.querySelectorAll('#vfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===VF.tab));
+  const list=applyFilters(all); const base=scorePosts(list);
+  // ----- resumo -----
+  const tot=k=>list.reduce((a,p)=>a+(+p[k]||0),0); const reach=tot('reach'), eng=tot('eng');
+  const nv=list.filter(p=>p.status==='viral').length;
+  $('#vfSum').innerHTML=list.length?`
+    <div class="vs"><b>${nfmt(list.length)}</b><span>posts no filtro</span></div><div class="vs"><b>${kfmt(reach)}</b><span>alcance somado</span></div>
+    <div class="vs"><b>${kfmt(median(list.map(p=>p.reach)))}</b><span>alcance típico (mediana)</span></div><div class="vs"><b>${kfmt(eng)}</b><span>interações</span></div>
+    <div class="vs"><b>${reach?pct1(eng/reach):'—'}</b><span>taxa de engajamento</span></div><div class="vs hot"><b>${nv}</b><span>virais 🔥 (5x a média ou mais)</span></div>`:'';
+  const body=$('#vfBody');
+  if(!list.length){body.innerHTML='<div class="card muted">Nenhum post com esses filtros.</div>';return}
+  if(VF.tab==='rank') renderRank(list,base,body);
+  else if(VF.tab==='hours') renderHours(list,body);
+  else renderWhat(list,body);
+  tipOn(box);
 }
-async function refreshMet(){ toast('Buscando métricas no Windsor…'); try{const r=await run('refreshMetrics',me,token);toast(r&&r.ok?`${r.posts} posts atualizados`:(r&&r.msg)||'Pronto');openMet()}catch(e){toast('Erro: '+errMsg(e))} }
-document.querySelectorAll('#mtPer button').forEach(b=>b.onclick=()=>{metPer=+b.dataset.p;renderMet()});
+/* ---------- 1) Ranking com explicação ---------- */
+function renderRank(list,base,body){
+  const SORTS={viral:['Mais virais',p=>-p.score],low:['Menos virais',p=>p.score],reach:['Mais alcance',p=>-p.reach],shares:['Mais compartilhados',p=>-p.shares],saved:['Mais salvos',p=>-p.saved],
+    comments:['Mais comentados',p=>-(p.comments+p.replies)],rate:['Maior taxa de engajamento',p=>-(p.reach?p.eng/p.reach:0)],follows:['Mais seguidores ganhos',p=>-p.follows],recent:['Mais recentes',p=>-new Date(String(p.ts).replace(/\+0000$/,'Z'))]};
+  let rows=list.filter(p=>!VF.status||p.status===VF.status).slice().sort((a,b)=>SORTS[VF.sort][1](a)-SORTS[VF.sort][1](b));
+  const sc=k=>list.filter(p=>p.status===k).length;
+  body.innerHTML=`<div class="card">
+    <div class="row"><span class="vf-l">Mostrar</span><div class="chips">${Object.entries(SORTS).map(([k,[l]])=>`<button class="chip sm ${VF.sort===k?'on':''}" data-sort="${k}">${l}</button>`).join('')}</div></div>
+    <div class="row" style="margin-top:8px"><span class="vf-l">Situação</span><div class="chips"><button class="chip sm ${!VF.status?'on':''}" data-st="">Todos <span class="cn">${list.length}</span></button>
+      ${Object.entries(STATUS).map(([k,[l]])=>`<button class="chip sm ${VF.status===k?'on':''}" data-st="${k}">${l} <span class="cn">${sc(k)}</span></button>`).join('')}</div></div>
+    <div class="small muted" style="margin:8px 0 2px">“Viral” compara o alcance de cada post com o alcance típico do mesmo formato no período (Reels com Reels, Feed com Feed…). Clique num post para ver o que funcionou.</div>
+    <div id="vfList">${rows.slice(0,VF.show).map((p,i)=>postRow(p,i,base,list)).join('')}</div>
+    ${rows.length>VF.show?`<div style="text-align:center;margin-top:10px"><button class="btn ghost sm" id="vfMore">Ver mais (${rows.length-VF.show})</button></div>`:''}</div>`;
+  body.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{VF.sort=b.dataset.sort;VF.show=20;renderMet()});
+  body.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{VF.status=b.dataset.st;VF.show=20;renderMet()});
+  if($('#vfMore')) $('#vfMore').onclick=()=>{VF.show+=20;renderMet()};
+  body.querySelectorAll('[data-po]').forEach(x=>x.onclick=ev=>{if(ev.target.closest('a'))return;VF.open=VF.open===x.dataset.po?null:x.dataset.po;renderMet()});
+}
+function postRow(p,i,base,list){
+  const open=VF.open===p.id; const [sl,scls]=STATUS[p.status];
+  const when=`${DOWS3[dow(p.sp.date)]} ${fmtD(p.sp.date)} · ${String(p.sp.h).padStart(2,'0')}:${String(p.sp.m).padStart(2,'0')}`;
+  const link=safeUrl(p.link);
+  const m=[['alcance',p.reach],['visualiz.',p.views],['interações',p.eng],['compart.',p.shares],...(p.fmt==='STORY'?[['respostas',p.replies],['saídas',p.exits]]:[['salvos',p.saved],['coment.',p.comments]])];
+  return `<div class="vp ${open?'open':''} ${scls}" data-po="${esc(p.id)}">
+    <div class="vp-h"><span class="vp-i">${i+1}</span>
+      <div class="vp-b"><b>${esc(p.title.slice(0,140))}</b>
+        <span>${when} · <span class="fm" style="color:${FMT_COLOR[p.fmt]}">${FMT_LABEL[p.fmt]}</span> · ${esc(p.topic)}${p.publi?' · <span class="pill">publi</span>':''}${p.reg?` · por <b>${esc(p.reg.autor)}</b>`:''}${link?` · <a href="${esc(link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</span></div>
+      <div class="vp-s"><span class="vb2 ${scls}">${sl}</span><b>${p.score>=10?Math.round(p.score):p.score.toFixed(1).replace('.',',')}×</b><span>a média do formato</span></div></div>
+    <div class="vp-m">${m.map(([l,v])=>`<span><b>${kfmt(v)}</b>${l}</span>`).join('')}<span><b>${p.reach?pct1(p.eng/p.reach):'—'}</b>engaj.</span></div>
+    ${open?whyPanel(p,base,list):''}</div>`;
+}
+/* "Por que performou" — compara o post com os outros do mesmo filtro */
+function whyPanel(p,base,list){
+  const same=list.filter(x=>x.fmt===p.fmt&&x.id!==p.id);
+  const md=f=>median(same.map(f))||0;
+  const rateS=x=>x.reach?x.shares/x.reach:0, rateV=x=>x.reach?x.saved/x.reach:0, rateC=x=>x.reach?(x.comments+x.replies)/x.reach:0, rateE=x=>x.reach?x.eng/x.reach:0;
+  const hourMed=median(list.filter(x=>x.sp.h===p.sp.h&&x.id!==p.id).map(x=>x.reach)), allMed=median(list.map(x=>x.reach))||1;
+  const topMed=median(list.filter(x=>x.topic===p.topic&&x.id!==p.id).map(x=>x.reach));
+  const fmtMed={}; FMT_ORDER.forEach(f=>fmtMed[f]=median(list.filter(x=>x.fmt===f).map(x=>x.reach)));
+  const cap=String(p.caption||''); const first=p.title; const good=[], bad=[], todo=[];
+  const cmp=(v,m)=>m?v/m:(v?9:1);
+  const r1=cmp(rateS(p),md(rateS)); if(rateS(p)>0&&r1>=1.8){good.push(`<b>Muito compartilhado</b>: ${pct1(rateS(p))} de quem viu compartilhou (${r1.toFixed(1).replace('.',',')}× o normal). Compartilhamento é o que mais empurra o alcance para quem não segue a página.`);todo.push('Escolha assuntos que as pessoas querem <b>mandar para alguém</b>: alerta, utilidade, algo surpreendente ou emocionante.')}
+  else if(p.reach&&r1<0.5&&p.fmt!=='STORY') bad.push('Quase ninguém compartilhou, e por isso o post não saiu da base de seguidores.');
+  const r2=cmp(rateV(p),md(rateV)); if(rateV(p)>0&&r2>=1.8){good.push(`<b>Muito salvo</b> (${r2.toFixed(1).replace('.',',')}× o normal): conteúdo que as pessoas querem rever ou guardar.`);todo.push('Repita o formato <b>útil/guardável</b>: listas, serviço, datas, “como fazer”.')}
+  const r3=cmp(rateC(p),md(rateC)); if(rateC(p)>0&&r3>=1.8){good.push(`<b>Gerou conversa</b>: ${nfmt(p.comments+p.replies)} comentários/respostas (${r3.toFixed(1).replace('.',',')}× o normal).`);todo.push('Feche a legenda com uma <b>pergunta direta</b> para o público opinar.')}
+  if(p.fmt!=='STORY'){ const hr=cmp(hourMed,allMed);
+    if(hourMed&&hr>=1.3) good.push(`<b>Horário forte</b>: posts às ${hh(p.sp.h)} costumam alcançar ${hr.toFixed(1).replace('.',',')}× o típico do período.`);
+    else if(hourMed&&hr<=0.7) bad.push(`Saiu às ${hh(p.sp.h)}, um horário que costuma alcançar só ${Math.round(hr*100)}% do típico.`);
+    if(fmtMed[p.fmt]&&p.fmt!=='REELS'&&fmtMed.REELS>fmtMed[p.fmt]*1.5) bad.push(`Formato ${FMT_LABEL[p.fmt]}: no período, Reels alcançaram ${(fmtMed.REELS/fmtMed[p.fmt]).toFixed(1).replace('.',',')}× mais.`);
+    if(p.fmt==='REELS'&&fmtMed.FEED&&fmtMed.REELS>fmtMed.FEED*1.5) good.push(`<b>Formato Reels</b>: no período, Reels alcançaram ${(fmtMed.REELS/fmtMed.FEED).toFixed(1).replace('.',',')}× mais que fotos.`);
+    const tr=cmp(topMed,allMed); if(p.topic!=='Outros'&&topMed&&tr>=1.3){good.push(`<b>Tema que rende</b>: “${esc(p.topic)}” alcança ${tr.toFixed(1).replace('.',',')}× o típico.`);todo.push(`Mantenha uma pauta diária de <b>${esc(p.topic.toLowerCase())}</b>.`)}
+    else if(p.topic!=='Outros'&&topMed&&tr<=0.7) bad.push(`Tema “${esc(p.topic)}” costuma alcançar menos (${Math.round(tr*100)}% do típico).`);
+    if(p.publi) bad.push('É <b>publi</b>: posts patrocinados costumam alcançar menos que notícias.');
+    const q=/\?\s*([^\w\s]{0,4})?\s*$/m.test(cap.split(/📲|👉|💬|📱|#/)[0])||/\b(e você|você já|o que você|comente|conta aqui|conte nos)/i.test(cap);
+    if(q&&r3>=1.2) good.push('<b>Termina com pergunta</b> para o público, o que puxa comentários.');
+    else if(!q&&p.status!=='viral') todo.push('Teste terminar a legenda com uma pergunta (“E você, já viu algo assim?”).');
+    if(/^(um|uma|v[ií]deo|imagens?|momento|flagra|cena)\b/i.test(first)||/(impression|surpreend|chocante|inusitad|curios|inacredit|viraliz|chamou a aten)/i.test(cap)) good.push('<b>Gancho visual/curiosidade</b> logo no início (“Um vídeo mostra…”, “impressiona”), que prende quem está rolando o feed.');
+    if(/(rio verde|goi[aá]s|goi[aâ]nia|jata[ií])/i.test(cap)&&tr>=1) good.push('<b>Proximidade</b>: fato local (Rio Verde/Goiás), que gera identificação e compartilhamento na região.');
+    if(p.fmt==='REELS'&&p.watch){const w=md(x=>x.watch);if(w&&p.watch>=w*1.3)good.push(`<b>Retenção alta</b>: tempo médio assistido de ${(p.watch/1000).toFixed(1).replace('.',',')}s (${(p.watch/w).toFixed(1).replace('.',',')}× o normal).`);else if(w&&p.watch<w*0.7)bad.push(`Pouca retenção: as pessoas assistiram em média ${(p.watch/1000).toFixed(1).replace('.',',')}s, abaixo do normal. Vale um começo mais forte nos 3 primeiros segundos.`)}
+    if(p.follows>=3&&p.follows>=md(x=>x.follows)*2) good.push(`<b>Trouxe seguidores</b>: ${nfmt(p.follows)} pessoas passaram a seguir depois deste post.`);
+  } else {
+    const ex=p.views?p.exits/p.views:0, exm=md(x=>x.views?x.exits/x.views:0); if(ex&&exm&&ex<exm*0.8) good.push('Story com <b>poucas saídas</b>: as pessoas continuaram assistindo.'); else if(ex&&exm&&ex>exm*1.3) bad.push(`Muitas saídas (${pct1(ex)} de quem viu saiu neste story).`);
+  }
+  const hi=p.status==='viral'||p.status==='acima';
+  if(hi&&!todo.length) todo.push(`Repita a combinação: <b>${FMT_LABEL[p.fmt]}</b> + tema <b>${esc(p.topic.toLowerCase())}</b>${p.fmt!=='STORY'?` publicado perto das <b>${hh(p.sp.h)}</b>`:''}.`);
+  if(!hi){ if(p.publi) todo.push('Para publis, prefira Reels com um fato/novidade real do cliente em vez de peça só institucional.');
+    const bh=Object.entries(list.reduce((a,x)=>{(a[x.sp.h]=a[x.sp.h]||[]).push(x.reach);return a},{})).filter(([,v])=>v.length>=3).map(([h,v])=>[+h,median(v)]).sort((a,b)=>b[1]-a[1]).slice(0,2);
+    if(bh.length) todo.push(`Publique perto dos melhores horários do período: <b>${bh.map(x=>hh(x[0])).join(' e ')}</b>.`); }
+  return `<div class="why"><div class="why-c ${hi?'g':'b'}"><h4>${hi?'✅ O que funcionou neste post':'🔍 Por que ficou '+(p.status==='normal'?'na média':'abaixo')}</h4>
+      ${(hi?good:bad).length?`<ul>${(hi?good:bad).map(x=>`<li>${x}</li>`).join('')}</ul>`:`<p class="small muted">Sem um fator isolado que explique; o desempenho ficou ${hi?'acima':'perto'} do normal no conjunto.</p>`}
+      ${hi&&bad.length?`<h4 style="margin-top:10px">Pontos de atenção</h4><ul>${bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${!hi&&good.length?`<h4 style="margin-top:10px">O que foi bem</h4><ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+    <div class="why-c r"><h4>🔁 ${hi?'Como repetir':'Como melhorar'}</h4><ul>${todo.slice(0,4).map(x=>`<li>${x}</li>`).join('')}</ul>
+      <p class="small muted" style="margin-top:8px">Análise automática: compara este post com os outros ${FMT_LABEL[p.fmt].toLowerCase()} do mesmo filtro (alcance, compartilhamentos, salvos, comentários, horário, tema e legenda).</p></div></div>`;
+}
+/* ---------- 2) Melhores e piores horários ---------- */
+function metricSel(){return `<div class="row"><span class="vf-l">Medir por</span><div class="chips">${Object.entries(METRICS).map(([k,v])=>`<button class="chip sm ${VF.metric===k?'on':''}" data-met="${k}">${v.l}</button>`).join('')}</div></div>`}
+function wireMetric(body){body.querySelectorAll('[data-met]').forEach(b=>b.onclick=()=>{VF.metric=b.dataset.met;renderMet()})}
+function renderHours(list,body){
+  const M=METRICS[VF.metric]; const posts=list.filter(p=>p.fmt!=='STORY'||VF.fmt.includes('STORY'));
+  const by=h=>posts.filter(p=>p.sp.h===h).map(M.f);
+  const hrs=[...Array(24)].map((_,h)=>({h,n:by(h).length,v:median(by(h))}));
+  const ok=hrs.filter(x=>x.n>=3); const best=ok.slice().sort((a,b)=>b.v-a.v).slice(0,3), worst=ok.slice().sort((a,b)=>a.v-b.v).slice(0,3);
+  const mx=Math.max(...hrs.map(x=>x.v),1e-9);
+  const days=[1,2,3,4,5,6,0].map(w=>{const v=posts.filter(p=>dow(p.sp.date)===w).map(M.f);return {w,n:v.length,v:median(v)}}); const dmx=Math.max(...days.map(x=>x.v),1e-9);
+  // mapa de calor dia x faixa de 2h
+  const bands=[...Array(12)].map((_,i)=>i*2);
+  const cell=(w,b)=>{const v=posts.filter(p=>dow(p.sp.date)===w&&p.sp.h>=b&&p.sp.h<b+2).map(M.f);return {n:v.length,v:median(v)}};
+  const cells=[1,2,3,4,5,6,0].map(w=>bands.map(b=>cell(w,b))); const cmx=Math.max(...cells.flat().map(c=>c.v),1e-9);
+  const RAMP=['#f3f8e1','#dbeba4','#b5d35c','#7fa61b','#4d6a00'];
+  const tile=(x,cls)=>`<div class="ht ${cls}"><b>${hh(x.h)}</b><span>${M.fmt(x.v)}</span><em>${x.n} posts</em></div>`;
+  body.innerHTML=`<div class="card">${metricSel()}<div class="small muted" style="margin-top:6px">Valor típico (mediana) de ${M.l.toLowerCase()} dos posts publicados em cada horário. Horários com menos de 3 posts não entram no ranking.${VF.fmt.includes('STORY')?'':' Stories ficam de fora (filtre “Story” para vê-los).'}</div></div>
+    <div class="pgrid">
+      <div class="card"><h3>🏆 Melhores horários para engajar</h3><div class="hts">${best.map(x=>tile(x,'g')).join('')||'<p class="muted small">Poucos dados.</p>'}</div>
+        <h3 style="margin-top:14px">⚠️ Piores horários</h3><div class="hts">${worst.map(x=>tile(x,'b')).join('')||'<p class="muted small">Poucos dados.</p>'}</div></div>
+      <div class="card"><h3>Por dia da semana</h3>${days.map(x=>`<div class="pr" data-tip="${DOWS[x.w]}: ${x.n} posts · ${M.fmt(x.v)}"><span class="nm">${DOWS[x.w]} <span class="muted">(${x.n})</span></span><span class="stk"><i style="width:${x.v/dmx*100}%;background:#2b2f36"></i></span><b class="vl" style="min-width:56px">${M.fmt(x.v)}</b></div>`).join('')}</div>
+    </div>
+    <div class="card sec"><h3>Hora a hora</h3>
+      <div class="vb an mt-h">${hrs.map(x=>`<div class="vc" data-tip="<b>${hh(x.h)}</b><br>${x.n} post(s)<br>${M.l}: ${M.fmt(x.v)}"><span class="vv"></span><span class="bw"><i style="height:${x.v/mx*100}%;${best.some(b=>b.h===x.h)?'background:linear-gradient(180deg,#c6e43c,#6b8f00)':worst.some(b=>b.h===x.h)?'background:#e5a3a3':''}"></i></span><span class="vl2">${x.h%2===0?x.h:''}</span></div>`).join('')}</div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:#6b8f00"></i>melhores</span><span><i style="background:#e5a3a3"></i>piores</span><span><i style="background:#2b2f36"></i>demais</span></div></div>
+    <div class="card sec"><h3>Mapa de calor: dia × horário</h3>
+      <table class="heat"><tr><th></th>${bands.map(b=>`<th>${String(b).padStart(2,'0')}h</th>`).join('')}</tr>${cells.map((row,ri)=>`<tr><th>${DOWS3[[1,2,3,4,5,6,0][ri]]}</th>${row.map((c,ci)=>`<td style="background:${c.n?RAMP[Math.min(4,Math.floor(c.v/cmx*4.999))]:'#f1f2f3'};height:26px" data-tip="${DOWS[[1,2,3,4,5,6,0][ri]]} ${String(bands[ci]).padStart(2,'0')}h–${String(bands[ci]+2).padStart(2,'0')}h<br>${c.n} posts · ${M.fmt(c.v)}"></td>`).join('')}</tr>`).join('')}</table>
+      <div class="ramp"><span class="small muted">menos</span>${RAMP.map(c=>`<i style="background:${c}"></i>`).join('')}<span class="small muted">mais</span></div></div>`;
+  wireMetric(body);
+}
+/* ---------- 3) O que engaja mais ---------- */
+function renderWhat(list,body){
+  const M=METRICS[VF.metric];
+  const grp=(fn,order)=>{const g={};list.forEach(p=>{const k=fn(p);if(k==null)return;(g[k]=g[k]||[]).push(p)});let rows=Object.entries(g).map(([k,v])=>({k,n:v.length,v:median(v.map(M.f))}));
+    if(order) rows.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k)); else rows.sort((a,b)=>b.v-a.v); return rows};
+  const panel=(t,rows,color,sub)=>{const mx=Math.max(...rows.map(r=>r.v),1e-9);const best=rows.slice().filter(r=>r.n>=3).sort((a,b)=>b.v-a.v)[0];
+    return `<div class="card"><h3>${t}</h3>${sub?`<div class="small muted" style="margin:2px 0 6px">${sub}</div>`:''}${rows.map(r=>`<div class="pr" data-tip="${esc(r.k)}: ${r.n} posts · ${M.fmt(r.v)}"><span class="nm">${best&&best.k===r.k?'🏆 ':''}${esc(r.k)} <span class="muted">(${r.n})</span></span><span class="stk"><i style="width:${r.v/mx*100}%;background:${typeof color==='function'?color(r.k):color}"></i></span><b class="vl" style="min-width:56px">${M.fmt(r.v)}</b></div>`).join('')}</div>`};
+  const byFmt=grp(p=>FMT_LABEL[p.fmt],FMT_ORDER.map(f=>FMT_LABEL[f])).sort((a,b)=>b.v-a.v);
+  const byTopic=grp(p=>p.topic);
+  const byKind=grp(p=>p.publi?'Publis':'Notícias');
+  const nonStory=list.filter(p=>p.fmt!=='STORY');
+  const capLen=p=>{const n=String(p.caption||'').length;return p.fmt==='STORY'?null:n<400?'Curta (até 400 caracteres)':n<900?'Média (400–900)':'Longa (900+)'};
+  const byLen=grp(capLen,['Curta (até 400 caracteres)','Média (400–900)','Longa (900+)']);
+  const hasQ=p=>p.fmt==='STORY'?null:(/\b(e você|você já|o que você|comente|conta aqui|conte nos)/i.test(p.caption)||/\?\s*$/m.test(String(p.caption).split(/📲|👉|💬|📱|#/)[0]))?'Termina com pergunta':'Sem pergunta';
+  const byQ=grp(hasQ);
+  const hook=p=>p.fmt==='STORY'?null:(/^(um|uma|v[ií]deo|imagens?|momento|flagra|cena)\b/i.test(p.title)||/(impression|surpreend|inusitad|curios|chamou a aten)/i.test(p.caption))?'Com gancho de curiosidade':'Sem gancho';
+  const byHook=grp(hook);
+  // frases de destaque
+  const ins=[]; const top=a=>a.filter(r=>r.n>=3).sort((x,y)=>y.v-x.v);
+  const f=top(byFmt); if(f.length>1) ins.push(`<b>${f[0].k}</b> é o formato que mais rende em ${M.l.toLowerCase()} (${M.fmt(f[0].v)} por post), ${f[f.length-1].v?(f[0].v/f[f.length-1].v).toFixed(1).replace('.',',')+'× o '+f[f.length-1].k:'bem acima do '+f[f.length-1].k}.`);
+  const t=top(byTopic); if(t.length>1) ins.push(`O tema que mais engaja é <b>${esc(t[0].k)}</b>; o que menos engaja é <b>${esc(t[t.length-1].k)}</b>.`);
+  const k=top(byKind); if(k.length===2) ins.push(`<b>${k[0].k}</b> rendem ${k[1].v?(k[0].v/k[1].v).toFixed(1).replace('.',','):'muito'}× mais que ${k[1].k.toLowerCase()}.`);
+  const q=top(byQ); if(q.length===2) ins.push(`Posts que <b>${q[0].k==='Termina com pergunta'?'terminam com pergunta':'não terminam com pergunta'}</b> foram melhor (${M.fmt(q[0].v)} contra ${M.fmt(q[1].v)}).`);
+  const l=top(byLen); if(l.length>1) ins.push(`Legendas <b>${l[0].k.split(' ')[0].toLowerCase()}s</b> tiveram o melhor resultado.`);
+  body.innerHTML=`<div class="card">${metricSel()}<div class="small muted" style="margin-top:6px">Valor típico (mediana) por grupo, com os filtros aplicados. 🏆 = melhor grupo (com pelo menos 3 posts).</div>
+      ${ins.length?`<ul class="ins" style="margin-top:10px">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>
+    <div class="agrid">${panel('Por formato',byFmt,k=>FMT_COLOR[Object.keys(FMT_LABEL).find(x=>FMT_LABEL[x]===k)]||'#2b2f36')}${panel('Notícia × Publi',byKind,'#2b2f36')}${panel('Por tema',byTopic,'#6b8f00')}</div>
+    <div class="agrid">${panel('Tamanho da legenda',byLen,'#2f5fd0','só feed e reels')}${panel('Pergunta no final',byQ,'#c13584','“E você…?”, “comente”…')}${panel('Gancho no começo',byHook,'#0e9f9a','“Um vídeo mostra…”, “impressiona”…')}</div>`;
+  wireMetric(body);
+}
+async function refreshMet(){ toast('Buscando métricas no Windsor…'); try{const r=await run('refreshMetrics',me,token);toast(r&&r.ok?`${r.posts} posts/stories atualizados`:(r&&r.msg)||'Pronto');loadMet()}catch(e){toast('Erro: '+errMsg(e))} }
+document.querySelectorAll('#vfTabs button').forEach(b=>b.onclick=()=>{VF.tab=b.dataset.t;renderMet()});
 
 /* ---- Ajustes: automações e métricas ---- */
 async function renderAuto(){
@@ -2230,7 +2429,7 @@ async function renderAutoStatus(){ const el=$('#aStatus'); if(!el) return;
   }catch(e){const m=errMsg(e);el.innerHTML=/inválida|not a function|automationStatus/i.test(m)?'⚠️ Para usar alertas, relatório e métricas, cole o <b>Code.gs v5</b> no Apps Script, rode <b>instalarAutomacoes</b> e publique uma Nova versão.':'Erro: '+esc(m)}
 }
 
-const APP_VERSION='v2026.12.01-agora';
+const APP_VERSION='v2026.12.04-virais';
 try{$('#appVer').textContent=APP_VERSION;document.querySelector('.logo').title='Versão '+APP_VERSION}catch(e){}
 /* ======================= boot ======================= */
 gDate=today(); eDate=today();

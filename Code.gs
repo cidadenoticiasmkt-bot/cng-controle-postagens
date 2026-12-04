@@ -423,9 +423,9 @@ function instalarAutomacoes() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (handlers.indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('verificarHorariosVazios').timeBased().everyMinutes(15).create();
   ScriptApp.newTrigger('enviarRelatorioSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).nearMinute(30).inTimezone(tz_()).create();
-  ScriptApp.newTrigger('atualizarMetricas').timeBased().everyHours(6).create();
+  ScriptApp.newTrigger('atualizarMetricas').timeBased().everyHours(1).create();
   PropertiesService.getScriptProperties().setProperty('auto_installed', nowStr_());
-  Logger.log('Automações instaladas: alerta a cada 15 min, relatório toda segunda 7h30, métricas a cada 6h.');
+  Logger.log('Automações instaladas: alerta a cada 15 min, relatório toda segunda 7h30, métricas a cada 1h.');
 }
 
 function automationStatus(name, token) {
@@ -572,41 +572,60 @@ function setWindsorKey(name, token, key) {
   return refreshMetrics(name, token);
 }
 function refreshMetrics(name, token) { const u = must_(name, token); if (!u.admin) throw new Error('Só o gestor.'); return atualizarMetricas(); }
+const MCOLS = ['ID', 'Publicado em', 'Tipo', 'Formato', 'Legenda', 'Link', 'Alcance', 'Visualizações', 'Engajamento', 'Compartilhamentos', 'Salvos', 'Curtidas', 'Comentários',
+               'Tempo médio (ms)', 'Seguidores ganhos', 'Visitas ao perfil', 'Respostas', 'Saídas', 'Atualizado em'];
+function windsorFetch_(key, preset, fields) {
+  const url = 'https://connectors.windsor.ai/instagram?api_key=' + encodeURIComponent(key) + '&date_preset=' + preset + '&fields=' + fields.join(',');
+  const res = UrlFetchApp.fetch(url, {muteHttpExceptions: true});
+  if (res.getResponseCode() !== 200) throw new Error('Windsor respondeu ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 160));
+  const js = JSON.parse(res.getContentText()); return Array.isArray(js) ? js : (js.data || []);
+}
+/** Busca posts (feed, reels, carrossel) e stories e GUARDA o histórico na aba Metricas (atualiza os que já existem). */
 function atualizarMetricas() {
   const pr = PropertiesService.getScriptProperties(); const key = pr.getProperty('WINDSOR_KEY');
   if (!key) return {ok: false, msg: 'Sem chave do Windsor.ai.'};
-  const fields = ['date', 'timestamp', 'media_id', 'media_type', 'media_product_type', 'media_caption', 'media_permalink', 'media_reach', 'media_views', 'media_engagement', 'media_shares', 'media_saved', 'media_total_like_count', 'media_total_comments_count'];
-  const url = 'https://connectors.windsor.ai/instagram?api_key=' + encodeURIComponent(key) + '&date_preset=last_60d&fields=' + fields.join(',');
   try {
-    const res = UrlFetchApp.fetch(url, {muteHttpExceptions: true});
-    if (res.getResponseCode() !== 200) throw new Error('Windsor respondeu ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 160));
-    const js = JSON.parse(res.getContentText()); const rows = Array.isArray(js) ? js : (js.data || []);
-    const seen = {}; const out = [];
-    rows.forEach(function (r) { const id = String(r.media_id || r.media_permalink || ''); if (!id || seen[id]) return; seen[id] = 1;
-      out.push([id, String(r.timestamp || r.date || ''), String(r.media_type || ''), String(r.media_product_type || ''), String(r.media_caption || '').slice(0, 300),
-                String(r.media_permalink || ''), +r.media_reach || 0, +r.media_views || 0, +r.media_engagement || 0, +r.media_shares || 0, +r.media_saved || 0,
-                +r.media_total_like_count || 0, +r.media_total_comments_count || 0]); });
-    const ss = ss_(); let sh = ss.getSheetByName(ABA_MET);
-    if (!sh) { sh = ss.insertSheet(ABA_MET); }
+    const now = nowStr_(); const fresh = {};
+    const media = windsorFetch_(key, 'last_30d', ['timestamp', 'media_id', 'media_type', 'media_product_type', 'media_caption', 'media_permalink', 'media_reach', 'media_views',
+      'media_engagement', 'media_shares', 'media_saved', 'media_total_like_count', 'media_total_comments_count', 'media_reel_avg_watch_time', 'media_follows', 'media_profile_visits']);
+    media.forEach(function (r) { const id = String(r.media_id || r.media_permalink || ''); if (!id) return;
+      fresh[id] = [id, String(r.timestamp || ''), String(r.media_type || ''), String(r.media_product_type || (String(r.media_type) === 'REELS' ? 'REELS' : 'FEED')), String(r.media_caption || '').slice(0, 600),
+        String(r.media_permalink || ''), +r.media_reach || 0, +r.media_views || 0, +r.media_engagement || 0, +r.media_shares || 0, +r.media_saved || 0,
+        +r.media_total_like_count || 0, +r.media_total_comments_count || 0, +r.media_reel_avg_watch_time || 0, +r.media_follows || 0, +r.media_profile_visits || 0, 0, 0, now]; });
+    let stories = [];
+    try { stories = windsorFetch_(key, 'last_3d', ['story_id', 'story_timestamp', 'story_permalink', 'story_reach', 'story_views', 'story_replies', 'story_shares', 'story_interactions', 'story_exits']); } catch (e) {}
+    stories.forEach(function (r) { const id = 'story_' + String(r.story_id || ''); if (id === 'story_') return;
+      fresh[id] = [id, String(r.story_timestamp || ''), 'STORY', 'STORY', '', String(r.story_permalink || ''), +r.story_reach || 0, +r.story_views || 0, +r.story_interactions || 0,
+        +r.story_shares || 0, 0, 0, 0, 0, 0, 0, +r.story_replies || 0, +r.story_exits || 0, now]; });
+    const ss = ss_(); let sh = ss.getSheetByName(ABA_MET); if (!sh) sh = ss.insertSheet(ABA_MET);
+    // junta com o histórico que já está na aba (stories somem do Instagram em 24h, então o histórico fica aqui)
+    const old = {}; const n = sh.getLastRow();
+    if (n >= 2) sh.getRange(2, 1, n - 1, Math.min(sh.getLastColumn(), MCOLS.length)).getValues().forEach(function (r) {
+      const row = r.map(String); if (r[1] instanceof Date) row[1] = isoTs_(r[1]); while (row.length < MCOLS.length) row.push(''); if (row[0]) old[row[0]] = row; });
+    Object.keys(fresh).forEach(function (id) { old[id] = fresh[id].map(String); });
+    const rows = Object.keys(old).map(function (k) { return old[k]; }).sort(function (a, b) { return String(b[1]).localeCompare(String(a[1])); }).slice(0, 4000);
     sh.clearContents();
-    const head = ['ID', 'Publicado em', 'Tipo', 'Formato', 'Legenda', 'Link', 'Alcance', 'Visualizações', 'Engajamento', 'Compartilhamentos', 'Salvos', 'Curtidas', 'Comentários'];
-    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold');
-    if (out.length) { const rg = sh.getRange(2, 1, out.length, head.length); rg.setNumberFormat('@'); rg.setValues(out.map(function (r) { return r.map(String); })); }
-    pr.setProperty('metrics_at', nowStr_()); pr.deleteProperty('metrics_err');
-    return {ok: true, posts: out.length, at: nowStr_()};
+    sh.getRange(1, 1, 1, MCOLS.length).setValues([MCOLS]).setFontWeight('bold');
+    if (rows.length) { const rg = sh.getRange(2, 1, rows.length, MCOLS.length); rg.setNumberFormat('@'); rg.setValues(rows); }
+    pr.setProperty('metrics_at', now); pr.deleteProperty('metrics_err');
+    return {ok: true, posts: Object.keys(fresh).length, total: rows.length, at: now};
   } catch (e) {
     pr.setProperty('metrics_err', nowStr_() + ' · ' + String(e.message || e).slice(0, 200));
     throw e;
   }
 }
+function isoTs_(d) { return Utilities.formatDate(d, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + '+0000'; }
 function getMetrics(name, token) {
   must_(name, token);
   const sh = ss_().getSheetByName(ABA_MET); const pr = PropertiesService.getScriptProperties();
   const meta = {at: pr.getProperty('metrics_at') || '', err: pr.getProperty('metrics_err') || '', hasKey: !!pr.getProperty('WINDSOR_KEY')};
   if (!sh || sh.getLastRow() < 2) return {meta: meta, posts: []};
-  const v = sh.getRange(2, 1, sh.getLastRow() - 1, 13).getValues();
-  return {meta: meta, posts: v.map(function (r) { return {id: String(r[0]), ts: String(r[1]), type: String(r[2]), product: String(r[3]), caption: String(r[4]), link: String(r[5]),
-    reach: +r[6] || 0, views: +r[7] || 0, eng: +r[8] || 0, shares: +r[9] || 0, saved: +r[10] || 0, likes: +r[11] || 0, comments: +r[12] || 0}; })};
+  const cols = Math.min(sh.getLastColumn(), MCOLS.length);
+  const lim = addDaysIso_(todayIso_(), -180);
+  const v = sh.getRange(2, 1, sh.getLastRow() - 1, cols).getValues().map(function (r) { if (r[1] instanceof Date) r[1] = isoTs_(r[1]); return r; });
+  return {meta: meta, posts: v.filter(function (r) { return String(r[1]).slice(0, 10) >= lim; }).map(function (r) { const g = function (i) { return +r[i] || 0; };
+    return {id: String(r[0]), ts: String(r[1]), type: String(r[2]), product: String(r[3]), caption: String(r[4]), link: String(r[5]),
+      reach: g(6), views: g(7), eng: g(8), shares: g(9), saved: g(10), likes: g(11), comments: g(12), watch: g(13), follows: g(14), visits: g(15), replies: g(16), exits: g(17)}; })};
 }
 function metricsSummary_(a, b) {
   const sh = ss_().getSheetByName(ABA_MET); if (!sh || sh.getLastRow() < 2) return '';
