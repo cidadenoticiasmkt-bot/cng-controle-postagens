@@ -671,12 +671,16 @@ function sincronizarInstagram_(media) {
       const slot = nearestSlot_(cfg, p.date, p.h, p.m);
       // procura um registro feito pela equipe (sem link) que seja este post
       let best = null, bs = 0;
+      const pm = p.h * 60 + p.m; const capC = normTxt_(p.cap.slice(0, 300)).replace(/\s+/g, '');
       ents.forEach(function (e, i) {
         if (used[i] || !e.id || e.ativ !== 'Postagem' || (e.plats || []).indexOf('Instagram') < 0 || igCode_(e.link) || e.autor === AUTO_AUTOR) return;
         if (e.date < addDaysIso_(p.date, -1) || e.date > addDaysIso_(p.date, 1)) return;
-        const sm = simil_(e.pauta, p.cap); let sc = 0;
-        if (sm.n >= 2 && sm.s >= 0.5) sc = 2 + sm.s; else if (e.date === p.date && e.slot === slot && sm.n >= 1) sc = 1 + sm.s;
-        if (e.date === p.date && e.slot === slot) sc += 0.3;
+        const sm = simil_(e.pauta, p.cap); const pc = normTxt_(e.pauta).replace(/\s+/g, '');
+        const sameDay = e.date === p.date; const em = /^\d{2}:\d{2}$/.test(e.slot) ? (+e.slot.slice(0, 2) * 60 + +e.slot.slice(3, 5)) : -999;
+        const dt = sameDay ? Math.abs(em - pm) : 9999; let sc = 0;
+        if ((sm.n >= 2 && sm.s >= 0.5) || (pc.length >= 4 && capC.indexOf(pc) >= 0)) sc = 3 + sm.s - Math.min(dt, 1440) / 2000;  // pauta bate com a legenda
+        else if (dt <= 60 && sm.n >= 1) sc = 2 + sm.s - dt / 600;                                                                 // mesmo horário e alguma palavra em comum
+        else if (dt <= 15) sc = 1.2 - dt / 600;                                                                                    // saiu no horário exato em que foi registrado
         if (sc > bs) { bs = sc; best = i; }
       });
       if (best != null && bs >= 1) {
