@@ -59,7 +59,7 @@ function doPost(e) {
   try {
     const req = JSON.parse(e.postData.contents);
     const fns = {getState: getState, login: login, saveEntry: saveEntry, deleteEntry: deleteEntry, saveConfig: saveConfig, resetPin: resetPin, getActions: getActions, saveAction: saveAction, deleteAction: deleteAction,
-                 getMetrics: getMetrics, setWindsorKey: setWindsorKey, refreshMetrics: refreshMetrics, sendTestAlert: sendTestAlert, sendTestReport: sendTestReport, automationStatus: automationStatus};
+                 getMetrics: getMetrics, setWindsorKey: setWindsorKey, refreshMetrics: refreshMetrics, sendTestAlert: sendTestAlert, sendTestReport: sendTestReport, automationStatus: automationStatus, claimEntry: claimEntry};
     if (!fns[req.fn]) throw new Error('Função inválida.');
     out = {ok: true, result: fns[req.fn].apply(null, req.args || [])};
   } catch (err) {
@@ -423,9 +423,9 @@ function instalarAutomacoes() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (handlers.indexOf(t.getHandlerFunction()) >= 0) ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('verificarHorariosVazios').timeBased().everyMinutes(15).create();
   ScriptApp.newTrigger('enviarRelatorioSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).nearMinute(30).inTimezone(tz_()).create();
-  ScriptApp.newTrigger('atualizarMetricas').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('atualizarMetricas').timeBased().everyMinutes(30).create();
   PropertiesService.getScriptProperties().setProperty('auto_installed', nowStr_());
-  Logger.log('Automações instaladas: alerta a cada 15 min, relatório toda segunda 7h30, métricas a cada 1h.');
+  Logger.log('Automações instaladas: alerta a cada 15 min, relatório toda segunda 7h30, métricas e lançamento automático do Instagram a cada 30 min.');
 }
 
 function automationStatus(name, token) {
@@ -433,7 +433,7 @@ function automationStatus(name, token) {
   const pr = PropertiesService.getScriptProperties();
   const trig = ScriptApp.getProjectTriggers().map(function (t) { return t.getHandlerFunction(); });
   return {installed: trig.indexOf('verificarHorariosVazios') >= 0, triggers: trig, installedAt: pr.getProperty('auto_installed') || '',
-          windsor: !!pr.getProperty('WINDSOR_KEY'), metricsAt: pr.getProperty('metrics_at') || '', metricsErr: pr.getProperty('metrics_err') || '',
+          windsor: !!pr.getProperty('WINDSOR_KEY'), metricsAt: pr.getProperty('metrics_at') || '', metricsErr: pr.getProperty('metrics_err') || '', syncAt: pr.getProperty('sync_at') || '', syncErr: pr.getProperty('sync_err') || '', syncFrom: pr.getProperty('autosync_from') || '',
           lastAlert: pr.getProperty('last_alert') || '', lastReport: pr.getProperty('last_report') || ''};
 }
 
@@ -586,14 +586,14 @@ function atualizarMetricas() {
   if (!key) return {ok: false, msg: 'Sem chave do Windsor.ai.'};
   try {
     const now = nowStr_(); const fresh = {};
-    const media = windsorFetch_(key, 'last_30d', ['timestamp', 'media_id', 'media_type', 'media_product_type', 'media_caption', 'media_permalink', 'media_reach', 'media_views',
+    const media = windsorFetch_(key, 'last_30dT', ['timestamp', 'media_id', 'media_type', 'media_product_type', 'media_caption', 'media_permalink', 'media_reach', 'media_views',
       'media_engagement', 'media_shares', 'media_saved', 'media_total_like_count', 'media_total_comments_count', 'media_reel_avg_watch_time', 'media_follows', 'media_profile_visits']);
     media.forEach(function (r) { const id = String(r.media_id || r.media_permalink || ''); if (!id) return;
       fresh[id] = [id, String(r.timestamp || ''), String(r.media_type || ''), String(r.media_product_type || (String(r.media_type) === 'REELS' ? 'REELS' : 'FEED')), String(r.media_caption || '').slice(0, 600),
         String(r.media_permalink || ''), +r.media_reach || 0, +r.media_views || 0, +r.media_engagement || 0, +r.media_shares || 0, +r.media_saved || 0,
         +r.media_total_like_count || 0, +r.media_total_comments_count || 0, +r.media_reel_avg_watch_time || 0, +r.media_follows || 0, +r.media_profile_visits || 0, 0, 0, now]; });
     let stories = [];
-    try { stories = windsorFetch_(key, 'last_3d', ['story_id', 'story_timestamp', 'story_permalink', 'story_reach', 'story_views', 'story_replies', 'story_shares', 'story_interactions', 'story_exits']); } catch (e) {}
+    try { stories = windsorFetch_(key, 'last_3dT', ['story_id', 'story_timestamp', 'story_permalink', 'story_reach', 'story_views', 'story_replies', 'story_shares', 'story_interactions', 'story_exits']); } catch (e) {}
     stories.forEach(function (r) { const id = 'story_' + String(r.story_id || ''); if (id === 'story_') return;
       fresh[id] = [id, String(r.story_timestamp || ''), 'STORY', 'STORY', '', String(r.story_permalink || ''), +r.story_reach || 0, +r.story_views || 0, +r.story_interactions || 0,
         +r.story_shares || 0, 0, 0, 0, 0, 0, 0, +r.story_replies || 0, +r.story_exits || 0, now]; });
@@ -608,12 +608,113 @@ function atualizarMetricas() {
     sh.getRange(1, 1, 1, MCOLS.length).setValues([MCOLS]).setFontWeight('bold');
     if (rows.length) { const rg = sh.getRange(2, 1, rows.length, MCOLS.length); rg.setNumberFormat('@'); rg.setValues(rows); }
     pr.setProperty('metrics_at', now); pr.deleteProperty('metrics_err');
-    return {ok: true, posts: Object.keys(fresh).length, total: rows.length, at: now};
+    let sync = null; try { sync = sincronizarInstagram_(media); } catch (e) { pr.setProperty('sync_err', nowStr_() + ' · ' + String(e.message || e).slice(0, 200)); }
+    return {ok: true, posts: Object.keys(fresh).length, total: rows.length, at: now, sync: sync};
   } catch (e) {
     pr.setProperty('metrics_err', nowStr_() + ' · ' + String(e.message || e).slice(0, 200));
     throw e;
   }
 }
+
+/* ---------- 4) lançamento automático dos posts do Instagram ----------
+ * Para cada post novo do feed/reels:
+ *  - se alguém já registrou (mesmo dia, Instagram, sem link, pauta parecida) → marca Publicado e coloca o link;
+ *  - se ninguém registrou → cria o registro com autor "A conferir" para a pessoa assumir ("Fui eu").
+ * Só considera posts publicados a partir do dia em que o recurso foi ligado. */
+const AUTO_AUTOR = 'A conferir';
+function igCode_(u) { const m = String(u || '').match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/); return m ? m[1] : ''; }
+function normTxt_(s) {
+  return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/0/g, 'o').replace(/4/g, 'a').replace(/1/g, 'i').replace(/3/g, 'e').replace(/[^a-z\s]/g, ' ');
+}
+const STOP_ = {'para':1,'com':1,'que':1,'uma':1,'dos':1,'das':1,'por':1,'nos':1,'nas':1,'mais':1,'apos':1,'como':1,'sobre':1,'siga':1,'noticiasgoias':1,'cng':1,'veja':1,'video':1,'ate':1,'sem':1,'ser':1,'sao':1,'foi':1,'esta':1,'pelo':1,'pela':1};
+function toks_(s) { const o = {}; normTxt_(s).split(/\s+/).forEach(function (w) { if (w.length >= 3 && !STOP_[w]) o[w] = 1; }); return o; }
+function simil_(pauta, caption) {
+  const a = toks_(pauta), b = toks_(String(caption || '').slice(0, 400)); const ka = Object.keys(a); if (!ka.length) return {s: 0, n: 0};
+  let n = 0; ka.forEach(function (w) { if (b[w]) n++; }); return {s: n / Math.min(ka.length, Math.max(1, Object.keys(b).length)), n: n};
+}
+function captionTitle_(c) {
+  const lines = String(c || '').replace(/^\s*Siga:\s*@[\w.]+(\s+@[\w.]+)*\s*/i, '').split('\n').map(function (x) { return x.replace(/^[^\wÀ-ú]+/, '').trim(); });
+  return (lines.filter(function (x) { return x.length > 3; })[0] || '(post sem legenda)').slice(0, 200);
+}
+function guessTipo_(c) {
+  const m = String(c || '').match(/^\s*Siga:\s*@([\w.]+)/i); if (m && !/cng\.noticiasgoias/i.test(m[1])) return 'Publi';
+  const t = normTxt_(c.slice(0, 500));
+  if (/rio verde|rioverde/.test(t)) return 'Post RV';
+  if (/jatai|santa helena|mineiros|acreuna|quirinopolis|montividiu|sudoeste goiano/.test(t)) return 'Cidades Próximas';
+  if (/goiania|anapolis|goias|aparecida de goiania/.test(t)) return 'Goiás';
+  return 'Notícia Geral';
+}
+function nearestSlot_(cfg, iso, h, mi) {
+  const mins = h * 60 + mi; let best = null, bd = 1e9;
+  slotsFor_(cfg, iso).forEach(function (s) { const d = Math.abs(+s.slice(0, 2) * 60 - mins); if (d < bd) { bd = d; best = s; } });
+  return best || (('0' + h).slice(-2) + ':00');
+}
+function sincronizarInstagram_(media) {
+  const pr = PropertiesService.getScriptProperties();
+  let from = pr.getProperty('autosync_from'); if (!from) { from = todayIso_(); pr.setProperty('autosync_from', from); }
+  const cfg = readCfg_(); const tz = tz_();
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let upd = 0, novos = 0;
+  try {
+    const sh = ss_().getSheetByName(ABA_REG);
+    const rows = readRows_(); const ents = rows.map(rowToEntry_);
+    const have = {}; ents.forEach(function (e) { const c = igCode_(e.link); if (c) have[c] = 1; });
+    const posts = (media || []).filter(function (r) { return r.media_permalink && r.timestamp; }).map(function (r) {
+      const d = new Date(String(r.timestamp).replace(/\+0000$/, 'Z'));
+      return {id: String(r.media_id || ''), code: igCode_(r.media_permalink), link: String(r.media_permalink), cap: String(r.media_caption || ''),
+              date: Utilities.formatDate(d, tz, 'yyyy-MM-dd'), h: +Utilities.formatDate(d, tz, 'HH'), m: +Utilities.formatDate(d, tz, 'mm')};
+    }).filter(function (p) { return p.code && p.date >= from && !have[p.code] && !pr.getProperty('igsync|' + p.code); })
+      .sort(function (a, b) { return (a.date + a.h + a.m) < (b.date + b.h + b.m) ? -1 : 1; });
+    const used = {};
+    posts.forEach(function (p) {
+      const slot = nearestSlot_(cfg, p.date, p.h, p.m);
+      // procura um registro feito pela equipe (sem link) que seja este post
+      let best = null, bs = 0;
+      ents.forEach(function (e, i) {
+        if (used[i] || !e.id || e.ativ !== 'Postagem' || (e.plats || []).indexOf('Instagram') < 0 || igCode_(e.link) || e.autor === AUTO_AUTOR) return;
+        if (e.date < addDaysIso_(p.date, -1) || e.date > addDaysIso_(p.date, 1)) return;
+        const sm = simil_(e.pauta, p.cap); let sc = 0;
+        if (sm.n >= 2 && sm.s >= 0.5) sc = 2 + sm.s; else if (e.date === p.date && e.slot === slot && sm.n >= 1) sc = 1 + sm.s;
+        if (e.date === p.date && e.slot === slot) sc += 0.3;
+        if (sc > bs) { bs = sc; best = i; }
+      });
+      if (best != null && bs >= 1) {
+        used[best] = 1; const e = ents[best];
+        const full = Object.assign({}, e, {link: p.link, status: 'Publicado', editBy: 'Instagram (auto) ' + nowStr_()});
+        const rg = sh.getRange(best + 2, 1, 1, COLS.length); rg.setNumberFormat('@'); rg.setValues([entryToRow_(safeEntry_(full))]); upd++;
+      } else {
+        const e = {id: Utilities.getUuid(), date: p.date, slot: slot, ativ: 'Postagem', plats: ['Instagram'], tipo: guessTipo_(p.cap),
+                   pauta: captionTitle_(p.cap).replace(/^[=+\-@]/, ''), autor: AUTO_AUTOR, link: p.link, status: 'Publicado',
+                   obs: 'Lançado automaticamente pelo Instagram às ' + ('0' + p.h).slice(-2) + ':' + ('0' + p.m).slice(-2), regAt: nowStr_(), editBy: '', createdAt: Date.now()};
+        const r = sh.getLastRow() + 1; const rg = sh.getRange(r, 1, 1, COLS.length); rg.setNumberFormat('@'); rg.setValues([entryToRow_(e)]); novos++;
+      }
+      pr.setProperty('igsync|' + p.code, p.date);
+    });
+    // limpa marcas antigas (mais de 40 dias)
+    const lim = addDaysIso_(todayIso_(), -40);
+    pr.getKeys().forEach(function (k) { if (k.indexOf('igsync|') === 0 && String(pr.getProperty(k)) < lim) pr.deleteProperty(k); });
+  } finally { lock.releaseLock(); }
+  pr.setProperty('sync_at', nowStr_() + ' · ' + upd + ' atualizados, ' + novos + ' novos'); pr.deleteProperty('sync_err');
+  return {updated: upd, created: novos};
+}
+/** A pessoa assume um post lançado pelo Instagram ("Fui eu"); o gestor pode escolher quem foi. */
+function safeEntry_(e) { ['pauta', 'obs', 'tipo', 'link', 'status'].forEach(function (k) { if (/^[=+\-@]/.test(String(e[k] || ''))) e[k] = "'" + e[k]; }); return e; }
+function claimEntry(name, token, id, autor) {
+  const a = must_(name, token);
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const f = findRow_(String(id)); if (!f) throw new Error('Registro não encontrado.');
+    const e = rowToEntry_(f.row);
+    let who = a.name;
+    if (a.admin) { who = clean_(autor, 40); if (!readCfg_().team.some(function (t) { return t.name === who; })) throw new Error('Escolha alguém da equipe.'); }
+    else if (e.autor !== AUTO_AUTOR) throw new Error('Esse post já tem dono.');
+    const full = safeEntry_(Object.assign({}, e, {autor: who, editBy: a.name + ' ' + nowStr_()}));
+    const rg = ss_().getSheetByName(ABA_REG).getRange(f.idx, 1, 1, COLS.length); rg.setNumberFormat('@'); rg.setValues([entryToRow_(full)]);
+    return {ok: true};
+  } finally { lock.releaseLock(); }
+}
+
 function isoTs_(d) { return Utilities.formatDate(d, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + '+0000'; }
 function getMetrics(name, token) {
   must_(name, token);

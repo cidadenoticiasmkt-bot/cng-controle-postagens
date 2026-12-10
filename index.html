@@ -485,6 +485,15 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
 .ht{border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:1px;text-align:center}.ht b{font-size:20px}.ht span{font-weight:700;font-size:13px}.ht em{font-style:normal;font-size:11px;opacity:.7}
 .ht.g{background:linear-gradient(135deg,#0d0d0d,#2a2f1a);color:#fff}.ht.g b{color:#c6e43c}.ht.b{background:#fbeaea;color:#7a2222}
 @media(max-width:700px){.fgp{grid-template-columns:1fr;gap:6px}.fgp h5{margin:0}.vsum{grid-template-columns:repeat(2,1fr)}.dgrid{grid-template-columns:1fr}.dw{grid-template-columns:92px 1fr 56px 22px}.dd-h{grid-template-columns:110px 1fr 60px}.cseg button span{display:none}.sh{flex-wrap:wrap}.sh-r{justify-content:flex-start}.vf-upd{display:none}.fpanel,.fwrap.r .fpanel{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:78vh;overflow:auto}.why{grid-template-columns:1fr;margin-left:0}.vp-m{margin-left:0}.vp-s>span:last-child{display:none}.vf-l{min-width:0;width:100%}}
+
+/* ---- posts lançados pelo Instagram ---- */
+.acl{margin:14px 0;border:1px solid #e9d9a6;background:linear-gradient(180deg,#fffdf4,#fff)}
+.acl h3{margin:0 0 2px;display:flex;align-items:center;gap:8px}.acl-n{background:#0d0d0d;color:#c6e43c;border-radius:99px;font-size:12px;padding:1px 9px}
+.acl-r{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef0ea;margin-top:8px}
+.acl-ig{flex:none;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.acl-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.acl-b b{font-size:13.5px;line-height:1.3}.acl-b span{font-size:12px;color:var(--mute)}.acl-b a{color:#4d6a00;font-weight:600}
+.acl-r select{width:auto;max-width:140px}
+@media(max-width:700px){.acl-r{flex-wrap:wrap}.acl-b{flex-basis:calc(100% - 40px)}.acl-r select{flex:1;max-width:none}}
 </style>
 </head>
 <body>
@@ -659,6 +668,7 @@ input[type=date],input[type=time]{appearance:none;-webkit-appearance:none;min-he
   <!-- INÍCIO -->
   <section id="v-inicio" class="hidden">
     <div class="hhero" id="homeHero"></div>
+    <div id="homeAuto"></div>
     <div class="hcards" id="homeCards"></div>
   </section>
 
@@ -2184,7 +2194,27 @@ function renderHome(){
       <span class="hc-ic">${c.ic}</span><span class="hc-t">${c.t}</span><span class="hc-s">${c.s}</span>
       <span class="hc-l">${esc(live[c.v]||'')}</span><span class="hc-go">→</span></button>`).join('');
   $('#homeCards').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showView(b.dataset.go));
+  renderAutoClaims();
 }
+/* ---- posts lançados sozinhos pelo Instagram, esperando dono ---- */
+const AUTO_AUTOR='A conferir';
+function renderAutoClaims(){
+  const el=$('#homeAuto'); if(!el) return;
+  const pend=allEntries().filter(e=>e.autor===AUTO_AUTOR).sort((a,b)=>(b.date+b.slot).localeCompare(a.date+a.slot));
+  if(!pend.length){el.innerHTML='';return}
+  const show=pend.slice(0,AC_SHOW);
+  el.innerHTML=`<div class="card acl"><div class="acl-h"><div><h3>📥 Postados no Instagram sem registro <span class="acl-n">${pend.length}</span></h3>
+      <div class="small muted">O sistema lançou estes posts sozinho. ${isAdmin?'Escolha quem fez cada um.':'Se foi você quem fez, clique em <b>Fui eu</b>.'}</div></div></div>
+    ${show.map(e=>{const l=safeUrl(e.link);return `<div class="acl-r"><span class="acl-ig">IG</span><div class="acl-b"><b>${esc(e.pauta)}</b><span>${DOWS[dow(e.date)].slice(0,3)} ${fmtD(e.date)} · ${esc(e.slot||'')} · ${esc(e.tipo)}${l?` · <a href="${esc(l)}" target="_blank" rel="noopener">ver post ↗</a>`:''}</span></div>
+      ${isAdmin?`<select data-acsel="${esc(e.id)}"><option value="">Quem fez?</option>${team().map(t=>`<option>${esc(t.name)}</option>`).join('')}</select><button class="btn sm" data-acok="${esc(e.id)}">Definir</button>`
+               :`<button class="btn sm" data-claim="${esc(e.id)}">Fui eu</button>`}</div>`}).join('')}
+    ${pend.length>show.length?`<div style="text-align:center;margin-top:8px"><button class="btn ghost sm" id="acMore">Ver mais (${pend.length-show.length})</button></div>`:''}</div>`;
+  const go=async(id,who,btn)=>{btn.disabled=true;try{await run('claimEntry',me,token,id,who||'');toast(who?`Definido: ${who}`:'Pronto! O post agora é seu');refresh(true)}catch(e){btn.disabled=false;toast('Erro: '+errMsg(e))}};
+  el.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>go(b.dataset.claim,'',b));
+  el.querySelectorAll('[data-acok]').forEach(b=>b.onclick=()=>{const v=el.querySelector(`[data-acsel="${b.dataset.acok}"]`).value;if(!v){toast('Escolha quem fez');return}go(b.dataset.acok,v,b)});
+  const m=$('#acMore'); if(m) m.onclick=()=>{AC_SHOW+=10;renderAutoClaims()};
+}
+let AC_SHOW=5;
 
 try{document.querySelector('.logo').addEventListener('click',()=>{if(me)showView('inicio')})}catch(e){}
 /* ======================= REDES & VIRAIS (métricas reais · Windsor.ai) ======================= */
@@ -2355,7 +2385,7 @@ function postRow(p,i,base,list){
   return `<div class="vp ${open?'open':''} ${scls}" data-po="${esc(p.id)}">
     <div class="vp-h"><span class="vp-i">${i+1}</span>
       <div class="vp-b"><b>${esc(p.title.slice(0,140))}</b>
-        <span>${when} · <span class="fm" style="color:${FMT_COLOR[p.fmt]}">${FMT_LABEL[p.fmt]}</span> · ${esc(p.topic)}${p.publi?' · <span class="pill">publi</span>':''}${p.reg?` · por <b>${esc(p.reg.autor)}</b>`:''}${link?` · <a href="${esc(link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</span></div>
+        <span>${when} · <span class="fm" style="color:${FMT_COLOR[p.fmt]}">${FMT_LABEL[p.fmt]}</span> · ${esc(p.topic)}${p.publi?' · <span class="pill">publi</span>':''}${p.reg&&p.reg.autor!==AUTO_AUTOR?` · por <b>${esc(p.reg.autor)}</b>`:''}${link?` · <a href="${esc(link)}" target="_blank" rel="noopener">abrir ↗</a>`:''}</span></div>
       <div class="vp-s"><span class="vb2 ${scls}">${sl}</span><b>${p.score>=10?Math.round(p.score):p.score.toFixed(1).replace('.',',')}×</b><span>a média do formato</span></div></div>
     <div class="vp-m">${m.map(([l,v])=>`<span><b>${kfmt(v)}</b>${l}</span>`).join('')}<span><b>${p.reach?pct1(p.eng/p.reach):'—'}</b>engaj.</span></div>
     ${open?whyPanel(p,base,list):''}</div>`;
@@ -2604,11 +2634,12 @@ async function renderAutoStatus(){ const el=$('#aStatus'); if(!el) return;
   try{const s=await run('automationStatus',me,token);
     el.innerHTML=`${s.installed?'✅ Automações instaladas'+(s.installedAt?` em ${esc(s.installedAt)}`:''):'⚠️ Automações <b>não instaladas</b>: no Apps Script, rode a função <b>instalarAutomacoes</b> uma vez.'}<br>
       ${s.windsor?'✅ Chave do Windsor salva':'⚪ Sem chave do Windsor'}${s.metricsAt?` · métricas de ${esc(s.metricsAt)}`:''}${s.metricsErr?` · <span style="color:var(--bad)">${esc(s.metricsErr)}</span>`:''}<br>
+      ${s.syncAt?`📥 Lançamento automático do Instagram: ${esc(s.syncAt)}${s.syncFrom?` (posts desde ${esc(fmtD(s.syncFrom))})`:''}`:(s.windsor?'📥 Lançamento automático do Instagram: aguardando a primeira busca':'')}${s.syncErr?` · <span style="color:var(--bad)">${esc(s.syncErr)}</span>`:''}${s.syncAt||s.windsor?'<br>':''}
       ${s.lastAlert?`Último alerta: ${esc(s.lastAlert)}`:'Nenhum alerta enviado ainda'}${s.lastReport?` · Último relatório: ${esc(s.lastReport)}`:''}`;
   }catch(e){const m=errMsg(e);el.innerHTML=/inválida|not a function|automationStatus/i.test(m)?'⚠️ Para usar alertas, relatório e métricas, cole o <b>Code.gs v5</b> no Apps Script, rode <b>instalarAutomacoes</b> e publique uma Nova versão.':'Erro: '+esc(m)}
 }
 
-const APP_VERSION='v2026.12.04-filtros';
+const APP_VERSION='v2026.12.10-auto-ig';
 try{$('#appVer').textContent=APP_VERSION;document.querySelector('.logo').title='Versão '+APP_VERSION}catch(e){}
 /* ======================= boot ======================= */
 gDate=today(); eDate=today();
