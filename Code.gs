@@ -622,6 +622,7 @@ function atualizarMetricas() {
  *  - se ninguém registrou → cria o registro com autor "A conferir" para a pessoa assumir ("Fui eu").
  * Só considera posts publicados a partir do dia em que o recurso foi ligado. */
 const AUTO_AUTOR = 'A conferir';
+const ATIVS_IG = ['Postagem', 'Vídeo (matéria)', 'Outro'];
 function igCode_(u) { const m = String(u || '').match(/instagram\.com\/(?:p|reel|reels|tv)\/([A-Za-z0-9_-]+)/); return m ? m[1] : ''; }
 function normTxt_(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -659,21 +660,23 @@ function sincronizarInstagram_(media) {
   try {
     const sh = ss_().getSheetByName(ABA_REG);
     const rows = readRows_(); const ents = rows.map(rowToEntry_);
-    const have = {}; ents.forEach(function (e) { const c = igCode_(e.link); if (c) have[c] = 1; });
+    // posts que já têm registro; os "A conferir" são revistos a cada busca (se alguém registrou depois, junta com o registro da pessoa)
+    const have = {}; ents.forEach(function (e, i) { const c = igCode_(e.link); if (c) have[c] = e.autor === AUTO_AUTOR ? {auto: i} : 1; });
     const posts = (media || []).filter(function (r) { return r.media_permalink && r.timestamp; }).map(function (r) {
       const d = new Date(String(r.timestamp).replace(/\+0000$/, 'Z'));
       return {id: String(r.media_id || ''), code: igCode_(r.media_permalink), link: String(r.media_permalink), cap: String(r.media_caption || ''),
               date: Utilities.formatDate(d, tz, 'yyyy-MM-dd'), h: +Utilities.formatDate(d, tz, 'HH'), m: +Utilities.formatDate(d, tz, 'mm')};
-    }).filter(function (p) { return p.code && p.date >= from && !have[p.code] && !pr.getProperty('igsync|' + p.code); })
+    }).filter(function (p) { if (!p.code || p.date < from) return false; const hv = have[p.code];
+        if (hv && hv.auto != null) { p.auto = hv.auto; return true; } return !hv && !pr.getProperty('igsync|' + p.code); })
       .sort(function (a, b) { return (a.date + a.h + a.m) < (b.date + b.h + b.m) ? -1 : 1; });
-    const used = {};
+    const used = {}; const del = [];
     posts.forEach(function (p) {
       const slot = nearestSlot_(cfg, p.date, p.h, p.m);
       // procura um registro feito pela equipe (sem link) que seja este post
       let best = null, bs = 0;
       const pm = p.h * 60 + p.m; const capC = normTxt_(p.cap.slice(0, 300)).replace(/\s+/g, '');
       ents.forEach(function (e, i) {
-        if (used[i] || !e.id || e.ativ !== 'Postagem' || (e.plats || []).indexOf('Instagram') < 0 || igCode_(e.link) || e.autor === AUTO_AUTOR) return;
+        if (used[i] || !e.id || ATIVS_IG.indexOf(e.ativ) < 0 || (e.plats || []).indexOf('Instagram') < 0 || igCode_(e.link) || e.autor === AUTO_AUTOR) return;
         if (e.date < addDaysIso_(p.date, -1) || e.date > addDaysIso_(p.date, 1)) return;
         const sm = simil_(e.pauta, p.cap); const pc = normTxt_(e.pauta).replace(/\s+/g, '');
         const sameDay = e.date === p.date; const em = /^\d{2}:\d{2}$/.test(e.slot) ? (+e.slot.slice(0, 2) * 60 + +e.slot.slice(3, 5)) : -999;
@@ -687,6 +690,9 @@ function sincronizarInstagram_(media) {
         used[best] = 1; const e = ents[best];
         const full = Object.assign({}, e, {link: p.link, status: 'Publicado', editBy: 'Instagram (auto) ' + nowStr_()});
         const rg = sh.getRange(best + 2, 1, 1, COLS.length); rg.setNumberFormat('@'); rg.setValues([entryToRow_(safeEntry_(full))]); upd++;
+        if (p.auto != null) del.push(p.auto + 2);   // o "A conferir" duplicado sai
+      } else if (p.auto != null) {
+        return;                                      // continua "A conferir"
       } else {
         const e = {id: Utilities.getUuid(), date: p.date, slot: slot, ativ: 'Postagem', plats: ['Instagram'], tipo: guessTipo_(p.cap),
                    pauta: captionTitle_(p.cap).replace(/^[=+\-@]/, ''), autor: AUTO_AUTOR, link: p.link, status: 'Publicado',
@@ -695,6 +701,7 @@ function sincronizarInstagram_(media) {
       }
       pr.setProperty('igsync|' + p.code, p.date);
     });
+    del.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
     // limpa marcas antigas (mais de 40 dias)
     const lim = addDaysIso_(todayIso_(), -40);
     pr.getKeys().forEach(function (k) { if (k.indexOf('igsync|') === 0 && String(pr.getProperty(k)) < lim) pr.deleteProperty(k); });
